@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T03:41:16Z",
+  "title": "Design System: LESS",
+  "extensions": {
+    "colorMeta": {
+      "olive": {
+        "role": "primary",
+        "displayName": "Olive",
+        "tonalRamp": [
+          "oklch(15% 0.0165 125.51)",
+          "oklch(26% 0.0313 125.51)",
+          "oklch(38% 0.0490 125.51)",
+          "oklch(49% 0.0591 125.51)",
+          "oklch(61% 0.0591 125.51)",
+          "oklch(72% 0.0502 125.51)",
+          "oklch(84% 0.0331 125.51)",
+          "oklch(95% 0.0136 125.51)"
+        ]
+      },
+      "olive-hover": {
+        "role": "primary",
+        "displayName": "Deep olive",
+        "tonalRamp": [
+          "oklch(15% 0.0139 128.27)",
+          "oklch(26% 0.0264 128.27)",
+          "oklch(38% 0.0413 128.27)",
+          "oklch(49% 0.0498 128.27)",
+          "oklch(61% 0.0498 128.27)",
+          "oklch(72% 0.0423 128.27)",
+          "oklch(84% 0.0279 128.27)",
+          "oklch(95% 0.0115 128.27)"
+        ]
+      },
+      "sage": {
+        "role": "primary",
+        "displayName": "Pale sage",
+        "tonalRamp": [
+          "oklch(15% 0.0063 112.27)",
+          "oklch(26% 0.0120 112.27)",
+          "oklch(38% 0.0187 112.27)",
+          "oklch(49% 0.0226 112.27)",
+          "oklch(61% 0.0226 112.27)",
+          "oklch(72% 0.0192 112.27)",
+          "oklch(84% 0.0126 112.27)",
+          "oklch(95% 0.0052 112.27)"
+        ]
+      },
+      "tint": {
+        "role": "primary",
+        "displayName": "Green tint",
+        "tonalRamp": [
+          "oklch(15% 0.0045 118.13)",
+          "oklch(26% 0.0086 118.13)",
+          "oklch(38% 0.0135 118.13)",
+          "oklch(49% 0.0162 118.13)",
+          "oklch(61% 0.0162 118.13)",
+          "oklch(72% 0.0138 118.13)",
+          "oklch(84% 0.0091 118.13)",
+          "oklch(95% 0.0037 118.13)"
+        ]
+      },
+      "bar": {
+        "role": "primary",
+        "displayName": "Meadow green",
+        "tonalRamp": [
+          "oklch(15% 0.0158 123.34)",
+          "oklch(26% 0.0300 123.34)",
+          "oklch(38% 0.0469 123.34)",
+          "oklch(49% 0.0565 123.34)",
+          "oklch(61% 0.0565 123.34)",
+          "oklch(72% 0.0480 123.34)",
+          "oklch(84% 0.0317 123.34)",
+          "oklch(95% 0.0130 123.34)"
+        ]
+      },
+      "peak": {
+        "role": "primary",
+        "displayName": "Peak olive",
+        "tonalRamp": [
+          "oklch(15% 0.0185 128.07)",
+          "oklch(26% 0.0350 128.07)",
+          "oklch(38% 0.0548 128.07)",
+          "oklch(49% 0.0660 128.07)",
+          "oklch(61% 0.0660 128.07)",
+          "oklch(72% 0.0561 128.07)",
+          "oklch(84% 0.0370 128.07)",
+          "oklch(95% 0.0152 128.07)"
+        ]
+      },
+      "focus": {
+        "role": "secondary",
+        "displayName": "Ochre",
+        "tonalRamp": [
+          "oklch(15% 0.0270 80.30)",
+          "oklch(26% 0.0510 80.30)",
+          "oklch(38% 0.0799 80.30)",
+          "oklch(49% 0.0963 80.30)",
+          "oklch(61% 0.0963 80.30)",
+          "oklch(72% 0.0818 80.30)",
+          "oklch(84% 0.0539 80.30)",
+          "oklch(95% 0.0221 80.30)"
+        ]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "Rust",
+        "tonalRamp": [
+          "oklch(15% 0.0301 35.94)",
+          "oklch(26% 0.0571 35.94)",
+          "oklch(38% 0.0893 35.94)",
+          "oklch(49% 0.1076 35.94)",
+          "oklch(61% 0.1076 35.94)",
+          "oklch(72% 0.0915 35.94)",
+          "oklch(84% 0.0603 35.94)",
+          "oklch(95% 0.0248 35.94)"
+        ]
+      },
+      "error": {
+        "role": "secondary",
+        "displayName": "Pale peach",
+        "tonalRamp": [
+          "oklch(15% 0.0050 48.52)",
+          "oklch(26% 0.0095 48.52)",
+          "oklch(38% 0.0149 48.52)",
+          "oklch(49% 0.0180 48.52)",
+          "oklch(61% 0.0180 48.52)",
+          "oklch(72% 0.0153 48.52)",
+          "oklch(84% 0.0101 48.52)",
+          "oklch(95% 0.0041 48.52)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cream paper",
+        "tonalRamp": [
+          "oklch(15% 0.0022 106.55)",
+          "oklch(26% 0.0042 106.55)",
+          "oklch(38% 0.0066 106.55)",
+          "oklch(49% 0.0079 106.55)",
+          "oklch(61% 0.0079 106.55)",
+          "oklch(72% 0.0067 106.55)",
+          "oklch(84% 0.0044 106.55)",
+          "oklch(95% 0.0018 106.55)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Warm white",
+        "tonalRamp": [
+          "oklch(15% 0.0015 95.10)",
+          "oklch(26% 0.0028 95.10)",
+          "oklch(38% 0.0045 95.10)",
+          "oklch(49% 0.0054 95.10)",
+          "oklch(61% 0.0054 95.10)",
+          "oklch(72% 0.0046 95.10)",
+          "oklch(84% 0.0030 95.10)",
+          "oklch(95% 0.0012 95.10)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0037 120.28)",
+          "oklch(26% 0.0069 120.28)",
+          "oklch(38% 0.0108 120.28)",
+          "oklch(49% 0.0130 120.28)",
+          "oklch(61% 0.0130 120.28)",
+          "oklch(72% 0.0111 120.28)",
+          "oklch(84% 0.0073 120.28)",
+          "oklch(95% 0.0030 120.28)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted grey",
+        "tonalRamp": [
+          "oklch(15% 0.0035 118.26)",
+          "oklch(26% 0.0067 118.26)",
+          "oklch(38% 0.0105 118.26)",
+          "oklch(49% 0.0126 118.26)",
+          "oklch(61% 0.0126 118.26)",
+          "oklch(72% 0.0107 118.26)",
+          "oklch(84% 0.0071 118.26)",
+          "oklch(95% 0.0029 118.26)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Grey-green rule",
+        "tonalRamp": [
+          "oklch(15% 0.0041 110.90)",
+          "oklch(26% 0.0078 110.90)",
+          "oklch(38% 0.0122 110.90)",
+          "oklch(49% 0.0148 110.90)",
+          "oklch(61% 0.0148 110.90)",
+          "oklch(72% 0.0125 110.90)",
+          "oklch(84% 0.0083 110.90)",
+          "oklch(95% 0.0034 110.90)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26% 0.0000 0.00)",
+          "oklch(38% 0.0000 0.00)",
+          "oklch(49% 0.0000 0.00)",
+          "oklch(61% 0.0000 0.00)",
+          "oklch(72% 0.0000 0.00)",
+          "oklch(84% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page headings and greetings."
+      },
+      "amount": {
+        "displayName": "Amount",
+        "purpose": "Total time with lining figures."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Titles within sections."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanations and supporting text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary and secondary buttons."
+      },
+      "field": {
+        "displayName": "Field",
+        "purpose": "Entered text and selections."
+      }
+    },
+    "shadows": [
+      {
+        "name": "period-selected",
+        "value": "0 1px 4px #33391b20",
+        "purpose": "Lift the selected period from the track."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.23, 1, 0.32, 1)",
+        "purpose": "Button presses and dialog entry."
+      },
+      {
+        "name": "colour",
+        "value": "170ms",
+        "purpose": "Background, border and text changes."
+      },
+      {
+        "name": "press",
+        "value": "140ms",
+        "purpose": "Scale a pressed action to 0.97."
+      },
+      {
+        "name": "chart",
+        "value": "150ms",
+        "purpose": "Dim the other bars to 60% opacity."
+      },
+      {
+        "name": "dialog",
+        "value": "200ms",
+        "purpose": "Fade in while rising 10px."
+      },
+      {
+        "name": "receipt",
+        "value": "280ms",
+        "purpose": "Reveal the slip from the top. Skip dialog animation on visible keyboard focus or reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1080px"
+      },
+      {
+        "name": "two-column-library",
+        "value": "960px"
+      },
+      {
+        "name": "bottom-navigation",
+        "value": "800px"
+      },
+      {
+        "name": "compact-report-action",
+        "value": "540px"
+      },
+      {
+        "name": "bottom-sheet",
+        "value": "530px"
+      },
+      {
+        "name": "narrow-gutters",
+        "value": "390px"
+      },
+      {
+        "name": "compact-sheet",
+        "value": "375px"
+      },
+      {
+        "name": "compact-sample",
+        "value": "356px"
+      },
+      {
+        "name": "stacked-report-action",
+        "value": "355px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Start a report.",
+      "html": "<button type=\"button\" class=\"ds-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"M12 5v14\"></path></svg>Add screen time</button>",
+      "css": ".ds-primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;border:1px solid transparent;background:var(--olive,#505e39);color:white;border-radius:40px;padding:11px 20px;font:560 .92rem/1.5 DM,sans-serif}.ds-primary:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-primary:hover:not(:disabled){background:#384528}}.ds-primary{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-primary:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:no-preference){.ds-primary:active:not(:disabled){transform:scale(.97)}}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Download a receipt.",
+      "html": "<button type=\"button\" class=\"ds-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 15V3\"></path><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"></path><path d=\"m7 10 5 5 5-5\"></path></svg>Download</button>",
+      "css": ".ds-secondary{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:45px;border:1px solid #cdd2bf;background:var(--surface,#fffefa);color:var(--olive,#505e39);border-radius:40px;padding:11px 20px;font:560 .92rem/1.5 DM,sans-serif}.ds-secondary:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-secondary:hover:not(:disabled){background:#e0e5d2}}.ds-secondary{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-secondary:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:no-preference){.ds-secondary:active:not(:disabled){transform:scale(.97)}}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "Text link",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Open a related view.",
+      "html": "<a class=\"ds-link\" href=\"#mirror\">Open Mirror<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"></path><path d=\"M7 17 17 7\"></path></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:8px;font:620 .94rem/1.5 DM,sans-serif;text-decoration:none;color:var(--olive,#505e39);min-height:36px}.ds-link:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-link:hover{color:#2e3b21;text-decoration:underline;text-underline-offset:4px}}.ds-link{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-link:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-link{transition:none}}"
+    },
+    {
+      "name": "Close button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Close an open sheet.",
+      "html": "<button type=\"button\" class=\"ds-close\" aria-label=\"Close\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg></button>",
+      "css": ".ds-close{display:inline-flex;align-items:center;justify-content:center;border:0;padding:0;color:var(--ink,#23251e);background:none;border-radius:50%;width:38px;height:38px}.ds-close:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-close:hover{background:#e0e5d2}}.ds-close{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-close:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:no-preference){.ds-close:active:not(:disabled){transform:scale(.97)}}@media(prefers-reduced-motion:reduce){.ds-close{transition:none}}"
+    },
+    {
+      "name": "Name field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Edit a profile detail.",
+      "html": "<label class=\"ds-label\">First name<input class=\"ds-input\" autocomplete=\"given-name\" placeholder=\"Your name\"></label>",
+      "css": ".ds-label{display:block;font:590 .92rem/1.5 DM,sans-serif;color:var(--ink,#23251e)}.ds-input{display:block;width:100%;margin-top:6px;padding:11px 13px;border:1px solid #cdd0c2;border-radius:9px;background:var(--surface,#fffefa);color:var(--ink,#23251e);caret-color:var(--olive,#505e39);font:420 1rem/1.4 DM,sans-serif}.ds-input::placeholder{color:#74756c}.ds-input:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}"
+    },
+    {
+      "name": "Main navigation",
+      "kind": "nav",
+      "refersTo": "navigation-current",
+      "description": "Highlight the current destination.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><a href=\"#home\" aria-current=\"page\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"></path><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"></path></svg>Home</a><a href=\"#mirror\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"></path><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"></path><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"></path><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"></path><path d=\"M7 12h10\"></path></svg>Mirror</a><a href=\"#library\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"8\" height=\"18\" x=\"3\" y=\"3\" rx=\"1\"></rect><path d=\"M7 3v18\"></path><path d=\"M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z\"></path></svg>Library</a><a href=\"#offline\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M11 20a10 10 0 0 0 10-10 25.9 25.9 0 0 0-1.04-7.281 1 1 0 0 0-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0 0 11 20\"></path><path d=\"M2 21a5 5 0 0 1 2.911-4.544C7.613 15.212 8.351 15.24 11 13\"></path></svg>Offline</a><a href=\"#profile\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"8\" r=\"5\"></circle><path d=\"M20 21a8 8 0 0 0-16 0\"></path></svg>Profile</a></nav>",
+      "css": ".ds-nav{display:flex;height:81px;gap:40px;border-bottom:1px solid var(--line,#e2e3d8);background:var(--paper,#f8f8f2)}.ds-nav a{position:relative;display:flex;align-items:center;gap:9px;color:#606359;font:510 .96rem/1.5 DM,sans-serif;text-decoration:none}.ds-nav a:last-child{display:none}.ds-nav a[aria-current]{color:var(--olive,#505e39);font-weight:670}.ds-nav a[aria-current]::after{content:\"\";position:absolute;inset:auto 0 -1px;height:3px;border-radius:2px;background:var(--olive,#505e39)}@media(max-width:1080px){.ds-nav{gap:22px}}@media(max-width:800px){.ds-nav{background:var(--surface,#fffefa);height:60px;gap:0;padding:5px 6px;border-top:1px solid var(--line,#e2e3d8);border-bottom:0}.ds-nav a,.ds-nav a:last-child{display:flex;flex:1;flex-direction:column;justify-content:center;gap:5px;font-size:.73rem}.ds-nav a[aria-current]::after{display:none}.ds-nav svg{width:21px;height:21px}.ds-nav a[aria-current] svg{stroke-width:2.25}}.ds-nav a:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-nav a:hover{color:#2e3b21;text-decoration:underline;text-underline-offset:4px}}.ds-nav a{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-nav a:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-nav a{transition:none}}"
+    },
+    {
+      "name": "Time choices",
+      "kind": "chip",
+      "refersTo": "filter",
+      "description": "Choose time available for an activity.",
+      "html": "<div class=\"ds-filters\"><button type=\"button\" aria-pressed=\"false\">15 min</button><button type=\"button\" aria-pressed=\"true\">30 min</button></div>",
+      "css": ".ds-filters{display:flex;gap:8px;flex-wrap:wrap}.ds-filters button{min-height:40px;border:1px solid #d6d9ca;background:none;color:var(--olive,#505e39);padding:8px 17px;border-radius:28px;font:540 .9rem/1.5 DM,sans-serif}.ds-filters button[aria-pressed=true]{color:white;background:var(--olive,#505e39);border-color:var(--olive,#505e39)}.ds-filters button:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-filters button[aria-pressed=false]:hover{background:var(--tint,#edf0e4)}}.ds-filters button{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-filters button:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-filters button{transition:none}}"
+    },
+    {
+      "name": "Time period",
+      "kind": "custom",
+      "refersTo": "period-selected",
+      "description": "Switch the chart between one day and a week.",
+      "html": "<div class=\"ds-period\" role=\"group\" aria-label=\"Time period\"><button type=\"button\" aria-pressed=\"true\">Day</button><button type=\"button\" aria-pressed=\"false\">Week</button></div>",
+      "css": ".ds-period{display:inline-flex;background:#f0f1e9;padding:3px;border-radius:32px}.ds-period button{font:550 .85rem/1.5 DM,sans-serif;min-width:66px;padding:6px 13px;border-radius:30px;color:var(--muted,#65675f);border:0;background:none}.ds-period button[aria-pressed=true]{background:var(--surface,#fffefa);color:var(--ink,#23251e);box-shadow:0 1px 4px #33391b20}.ds-period button:focus-visible{outline:3px solid #8f6b26;outline-offset:3px}@media(hover:hover) and (pointer:fine){.ds-period button[aria-pressed=false]:hover{color:var(--ink,#23251e)}}.ds-period button{cursor:pointer;transition:background-color .17s,color .17s,transform .14s var(--ease,cubic-bezier(.23,1,.32,1)),border-color .17s}.ds-period button:disabled{opacity:.4;cursor:default}@media(prefers-reduced-motion:reduce){.ds-period button{transition:none}}"
+    },
+    {
+      "name": "Screen time",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Pair the daily total with the intention.",
+      "html": "<section class=\"ds-card\"><h2>Screen time</h2><div><strong>3h 16m</strong><span>Intended 2h 30m</span></div></section>",
+      "css": ".ds-card{background:var(--surface,#fffefa);color:var(--ink,#23251e);border:1px solid var(--line,#e2e3d8);border-radius:16px;padding:28px 32px}.ds-card h2{margin:0;font:450 1.65rem/1.2 News,Georgia,serif;letter-spacing:-.022em}.ds-card div{display:flex;align-items:center;gap:22px;margin-top:12px;flex-wrap:wrap}.ds-card strong{padding-top:7px;font:445 3.65rem/1.15 News,Georgia,serif;letter-spacing:-.04em;font-variant-numeric:lining-nums}.ds-card span{font:490 .9rem/1.5 DM,sans-serif;color:var(--muted,#65675f)}@media(max-width:800px){.ds-card{padding:22px}.ds-card strong{font-size:2.8rem}.ds-card div{gap:14px}}"
+    },
+    {
+      "name": "Attention receipt",
+      "kind": "custom",
+      "refersTo": "receipt",
+      "description": "Compare reported time and intention in a receipt excerpt.",
+      "html": "<section class=\"ds-slip\"><h2>Attention receipt</h2><small>Demo data</small><div class=\"ds-ticket\"><div>Instagram<span>1h 16m</span></div><div>TikTok<span>52m</span></div><div>YouTube<span>38m</span></div><div>Pinterest<span>30m</span></div></div><div><b>Total time</b><b>3h 16m</b></div><div>Intended<span>2h 30m</span></div></section>",
+      "css": ".ds-slip{max-width:460px;background:var(--surface,#fffefa);color:var(--ink,#23251e);font:400 1rem/1.5 DM,sans-serif;font-variant-numeric:tabular-nums;border-radius:17px;padding:27px 30px 32px}.ds-slip h2{font:450 1.9rem/1.2 News,Georgia,serif;letter-spacing:-.022em;margin:0 0 12px}.ds-slip small{font-size:.85rem;color:var(--muted,#65675f)}.ds-slip div{display:flex;justify-content:space-between;gap:18px}.ds-slip .ds-ticket{display:grid;gap:7px;border-block:1px dashed #a4a791;margin:16px 0;padding:14px 0;font-size:.95rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Illustrated Daily Almanac",
+    "overview": "LESS makes a day easy to read. The large total and the smaller intention sit together on cream paper. A sage panel gives the reader space to reflect on what that time meant.\n\nFine rules separate entries. A landscape sits along the bottom of the illustrated panel, leaving clear space for the question above it. Photographs show the specific ideas someone saved.",
+    "keyCharacteristics": [
+      "Serif headings and totals paired with plain sans serif controls.",
+      "Olive marks for selections and chart values.",
+      "Quiet, flat surfaces with a clear reading order."
+    ],
+    "rules": [
+      {
+        "name": "The Duration Rule",
+        "body": "Show longer sessions with longer bars. Use deeper olive for a peak and leave the judgment to the reader.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numerals Rule",
+        "body": "Use lining figures for the large total. Use tabular figures for axes, platform durations and receipts so adjacent values line up.",
+        "section": "typography"
+      },
+      {
+        "name": "The Selection Rule",
+        "body": "Keep panels flat. Give the selected Day or Week segment a small shadow to separate it from its track. A translucent dark backdrop separates an open dialog from the page.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the intended time beside the recorded total.",
+      "Do label sample data wherever the reader could mistake it for their own.",
+      "Do preserve the text label next to each navigation icon or directly below it."
+    ],
+    "donts": [
+      "Don't colour a long session as an error.",
+      "Don't place reflection text over the detailed part of the landscape.",
+      "Don't rely on hover alone to reveal chart values."
+    ]
+  }
+}
