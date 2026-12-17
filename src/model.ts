@@ -192,35 +192,42 @@ export const blank = (): Data => ({
 export function observe(r: Report) {
   const first = rank(r.apps)[0];
   const time = total(r.apps);
-  if (!time)
-    return "You recorded a day without social media. What else held your attention?";
+  if (!time) return "You recorded a day without social media.";
   if (r.insight) return r.insight;
   if (r.hours) {
     const evening = r.hours.slice(18).reduce((s, m) => s + m, 0);
     return (
       Math.round((100 * evening) / time) +
-      "% of your social time was after 6 pm. What drew you back then?"
+      "% of your social time was after 6 pm."
     );
   }
   return (
     first.name +
     " took up " +
     Math.round((first.minutes / time) * 100) +
-    "% of your social time. What did you take away from it?"
+    "% of your social time."
   );
 }
-export function reflect(r: Report) {
-  if (r.reflection) return r.reflection;
+export function question(r: Report) {
+  if (r.question) return r.question;
+  if (!total(r.apps)) return "What else held your attention?";
+  return r.hours
+    ? "What drew you back then?"
+    : "What took you to " + rank(r.apps)[0].name + "?";
+}
+export function comparison(r: Report) {
   const diff = total(r.apps) - r.intent;
-  const delta =
-    diff === 0
-      ? "Your time matched your plan."
-      : "You spent " +
+  return diff === 0
+    ? "Your time matched your plan."
+    : "You spent " +
         duration(Math.abs(diff)) +
         (diff > 0 ? " more" : " less") +
         " than planned.";
+}
+export function reflect(r: Report) {
+  if (r.reflection) return r.reflection;
   return (
-    delta +
+    comparison(r) +
     " " +
     (!r.satisfaction
       ? "Which moments felt worth keeping?"

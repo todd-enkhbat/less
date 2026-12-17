@@ -7,7 +7,6 @@ import {
   Clock3,
   Plus,
   ReceiptText,
-  Bookmark,
   Timer,
   ChartNoAxesColumn,
   Feather,
@@ -18,6 +17,7 @@ import {
   duration,
   label,
   observe,
+  question,
   rank,
   total,
   week,
@@ -377,7 +377,7 @@ export default function Home(props: Shared & { receipt: () => void }) {
                 duration(Math.round(total(apps) / weeklyData.count)) +
                 " a day. Which day felt most worthwhile?"
               : r
-                ? observe(r)
+                ? observe(r) + " " + question(r)
                 : "What brought you to your phone today? A screen time report is a place to start."}
           </p>
           <a href="#mirror" className="text">
@@ -438,14 +438,10 @@ export default function Home(props: Shared & { receipt: () => void }) {
                   <Feather size={48} />
                 )}
                 <div>
-                  <small>
-                    <Bookmark size={14} />
-                    From your library
-                  </small>
                   <h3>{item.title}</h3>
                   <small>
                     <Clock3 size={14} />
-                    {item.minutes} min
+                    {item.minutes} min · From your library
                   </small>
                 </div>
               </a>

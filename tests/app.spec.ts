@@ -123,13 +123,11 @@ test("reads a real synthetic report image with the local model", async ({
   });
   await personal(page);
   await link(page, "Add screen time").click();
-  await page
-    .getByLabel("Choose image")
-    .setInputFiles({
-      name: "demo.png",
-      mimeType: "image/png",
-      buffer: Buffer.from(url.split(",")[1], "base64"),
-    });
+  await page.getByLabel("Choose image").setInputFiles({
+    name: "demo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(url.split(",")[1], "base64"),
+  });
   await btn(page, "Read on device").click();
   await expect(page.getByLabel("Platform 1", { exact: true })).toHaveValue(
     "Instagram",

@@ -165,13 +165,11 @@ export function Offline({
                         ask(ai, "offline", {
                           minutes: time,
                           mood,
-                          ideas: eligible
-                            .slice(0, 15)
-                            .map((i) => ({
-                              title: i.title,
-                              minutes: i.minutes,
-                              summary: (i.summary || i.notes).slice(0, 260),
-                            })),
+                          ideas: eligible.slice(0, 15).map((i) => ({
+                            title: i.title,
+                            minutes: i.minutes,
+                            summary: (i.summary || i.notes).slice(0, 260),
+                          })),
                         }),
                       (a) => {
                         if (a.minutes > time) {

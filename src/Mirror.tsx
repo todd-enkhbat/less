@@ -14,6 +14,8 @@ import {
   duration,
   label,
   observe,
+  question,
+  comparison,
   parseReport,
   rank,
   reflect,
@@ -277,7 +279,7 @@ export function Mirror(props: Shared & { receipt: () => void }) {
   const [answer, setAnswer] = useState(r?.answer ?? "");
   const update = (patch: Partial<Report>) =>
     save({ reports: { ...data.reports, [date]: { ...r, ...patch } } });
-  const first = r && rank(r.apps)[0];
+
   return (
     <>
       <div className="intro spread pagehead">
@@ -308,7 +310,7 @@ export function Mirror(props: Shared & { receipt: () => void }) {
               <span className="target">Intended {duration(r.intent)}</span>
             </div>
             <Platforms apps={rank(r.apps)} />
-            <p>{reflect(r)}</p>
+            <p>{comparison(r)}</p>
             <button className="rowlink line" onClick={receipt}>
               <ReceiptText size={19} />
               View attention receipt
@@ -321,7 +323,7 @@ export function Mirror(props: Shared & { receipt: () => void }) {
             </h2>
             <p className="reading">{observe(r)}</p>
             <label>
-              {r.question ?? "What took you to " + first.name + "?"}
+              {question(r)}
               <textarea
                 rows={4}
                 maxLength={800}
