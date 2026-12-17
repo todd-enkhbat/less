@@ -1,4 +1,4 @@
-# LESS
+# HOURS
 
 <!-- impeccable:product-schema 1 -->
 
@@ -32,7 +32,7 @@ Home, Consumption Mirror, Attention Receipt, Digital Library, Offline Mode and P
 
 ## Brand Commitments
 
-LESS. Consume less. Utilise more. Calm editorial voice. Never treat a long session as evidence of a bad experience.
+HOURS. Consume less. Utilise more. Calm editorial voice. Never treat a long session as evidence of a bad experience.
 
 ## Evidence on Hand
 

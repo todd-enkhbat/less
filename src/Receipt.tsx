@@ -98,7 +98,7 @@ export function Receipt({
   const when = label(date, { day: "numeric", month: "long", year: "numeric" });
   const kind = demoMode ? "Sample data" : "My data";
   const text = [
-    "LESS  /  Attention receipt",
+    "HOURS  /  Attention receipt",
     when + "  ·  " + kind,
     "",
     ...apps.map((row) => row.join("   ")),
@@ -137,7 +137,7 @@ export function Receipt({
   const paper = (print = false) => (
     <article className="paper" id={print ? undefined : "preview"} tabIndex={-1}>
       <div className="spread">
-        <strong className="logo">LESS</strong>
+        <strong className="logo">HOURS</strong>
         <Sun />
       </div>
       <div className="spread ticketDate">
@@ -211,7 +211,7 @@ export function Receipt({
               <h3>How was your time?</h3>
               <small>
                 Skip any question. Tap a rating again to clear it. Missing
-                answers limit what LESS can tell you.
+                answers limit what HOURS can tell you.
               </small>
             </div>
             <Experience r={r} change={change} error={error} />
@@ -331,7 +331,7 @@ export function Receipt({
           className="text getText"
           aria-label="Download"
           disabled={!!error || !!job.pending}
-          onClick={() => download("LESS-" + date + ".txt", text)}
+          onClick={() => download("HOURS-" + date + ".txt", text)}
         >
           <Download size={18} />
           <span>Download</span>

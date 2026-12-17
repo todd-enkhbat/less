@@ -35,7 +35,7 @@ test("chart, week, receipt, download and saved rating", async ({ page }) => {
   await page.getByLabel("What did you gain?").fill("Caught up with my sister");
   const dl = page.waitForEvent("download");
   await btn(page, "Download").click();
-  expect((await dl).suggestedFilename()).toMatch(/LESS-.*txt/);
+  expect((await dl).suggestedFilename()).toMatch(/HOURS-.*txt/);
   await btn(page, "Save receipt").click();
   await page.reload();
   await btn(page, "View attention receipt").click();
@@ -368,7 +368,9 @@ test("consent gates model actions, validates output and excludes notes from week
     JSON.parse(sessionStorage.getItem("testCalls") || "[]"),
   );
   expect(calls).toHaveLength(2);
-  expect(calls[0]).not.toMatch(/Maya|drawing lesson|Instagram|found a recipe/);
+  expect(calls[0]).not.toMatch(
+    /Steven|drawing lesson|Instagram|found a recipe/,
+  );
   expect(calls[0]).toContain("selfReportedUnintentionalMinutes");
   await link(page, "Home").click();
   await btn(page, "View attention receipt").click();
@@ -432,4 +434,26 @@ test("weekly chart, receipt, onboarding, privacy and proposal accessibility", as
     if (await page.getByRole("dialog").isVisible())
       await page.keyboard.press("Escape");
   }
+});
+
+test("HOURS updates the default demo name and preserves personal names", async ({
+  page,
+}) => {
+  await expect(link(page, "HOURS home")).toBeVisible();
+  await expect(page.locator("h1")).toContainText("Steven");
+  await page.evaluate(() => {
+    const record = JSON.stringify({
+      name: "Maya",
+      items: [],
+      log: [],
+      reports: {},
+      intent: 75,
+    });
+    localStorage.setItem("less:v1:demo", record);
+    localStorage.setItem("less:v1:personal", record);
+  });
+  await page.reload();
+  await expect(page.locator("h1")).toContainText("Steven");
+  await personal(page);
+  await expect(page.locator("h1")).toContainText("Maya");
 });

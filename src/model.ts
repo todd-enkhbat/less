@@ -237,7 +237,7 @@ export function demo(today = dayKey()): Data {
     };
   });
   return {
-    name: "Maya",
+    name: "Steven",
     priorities: ["Creativity", "Relationships", "Learning"],
     reasons: ["Connect", "Find inspiration"],
     usualControl: 3,

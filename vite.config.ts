@@ -7,7 +7,7 @@ export default defineConfig(({ mode }) => {
     plugins: [
       react(),
       {
-        name: "less-assistant",
+        name: "hours-assistant",
         configureServer(server) {
           server.middlewares.use("/api/assistant", async (req, res) => {
             const { default: handler } = await import("./api/assistant.ts");

@@ -1,4 +1,4 @@
-name: Test and publish LESS
+name: Test and publish HOURS
 on:
   push:
     branches: [main]

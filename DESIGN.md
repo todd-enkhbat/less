@@ -1,5 +1,5 @@
 ---
-name: LESS
+name: HOURS
 description: An illustrated daily almanac for attention and saved ideas.
 colors:
   olive: "#505e39"
@@ -157,13 +157,13 @@ components:
     padding: "27px 30px 32px"
 ---
 
-# Design System: LESS
+# Design System: HOURS
 
 ## Overview
 
 **Creative North Star: "The Illustrated Daily Almanac"**
 
-LESS makes a day easy to read. The large total and the smaller intention sit together on cream paper. A sage panel gives the reader space to reflect on what that time meant.
+HOURS makes a day easy to read. The large total and the smaller intention sit together on cream paper. A sage panel gives the reader space to reflect on what that time meant.
 
 Fine rules separate entries. A landscape sits along the bottom of the illustrated panel, leaving clear space for the question above it. Photographs show the specific ideas someone saved.
 

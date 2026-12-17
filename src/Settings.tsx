@@ -34,7 +34,7 @@ function Consent({
       </label>
       <small>
         {engine === "server"
-          ? "Choosing a Gemini action sends the inputs described beside it to Google through the LESS server."
+          ? "Choosing a Gemini action sends the inputs described beside it to Google through the HOURS server."
           : engine === "device"
             ? "Text suggestions use a language model installed in your browser. No uploads are needed."
             : "No generative model is connected. Local tools work without consent. If Gemini becomes available, only an explicit Gemini action sends the listed details to Google."}{" "}
@@ -53,7 +53,7 @@ function Access({ close }: { close: () => void }) {
         </p>
         <section>
           <div className="spread">
-            <h3>LESS Free</h3>
+            <h3>HOURS Free</h3>
             <strong>£0</strong>
           </div>
           <p>
@@ -63,7 +63,7 @@ function Access({ close }: { close: () => void }) {
         </section>
         <section>
           <div className="spread">
-            <h3>LESS Plus</h3>
+            <h3>HOURS Plus</h3>
             <strong>£4.99 / month</strong>
           </div>
           <p>
@@ -226,7 +226,7 @@ export function Profile({
         <div className="intro pagehead">
           <h1>Make time for what matters.</h1>
           <p>
-            Tell LESS what you want from social media. Log a day, decide which
+            Tell HOURS what you want from social media. Log a day, decide which
             moments felt useful and try an idea you saved.
           </p>
         </div>
@@ -251,7 +251,7 @@ export function Profile({
             <h2>{demoMode ? "Demo mode" : "My data"}</h2>
             <p>
               {demoMode
-                ? "Explore Maya’s fictional reports and saved ideas. Sample data is separate from your own entries."
+                ? `Explore ${data.name ? data.name + "’s " : ""}fictional reports and saved ideas. Sample data is separate from your own entries.`
                 : "Your entries stay in this browser, separate from the demo."}
             </p>
             <button className="btn" onClick={swap}>
@@ -283,7 +283,7 @@ export function Profile({
                 className="text"
                 onClick={() =>
                   download(
-                    "less-" + (demoMode ? "demo" : "personal") + ".json",
+                    "hours-" + (demoMode ? "demo" : "personal") + ".json",
                     JSON.stringify(data, null, 2),
                   )
                 }
@@ -364,7 +364,7 @@ export function Profile({
             <section>
               <h3>On this device</h3>
               <p>
-                LESS doesn’t track your phone or connect to social accounts.
+                HOURS doesn’t track your phone or connect to social accounts.
                 Local reading uses an English text recognition model. Confirm
                 the minutes before you save. Report images are discarded when
                 you close the editor. New Library images are kept only if you
@@ -378,7 +378,7 @@ export function Profile({
                 AI tools require your permission and a separate action each
                 time. Device AI works locally when supported. With Gemini, the
                 selected image or the details named near the button travel
-                through the LESS server to Google. Weekly analysis leaves out
+                through the HOURS server to Google. Weekly analysis leaves out
                 your name, images and written notes.
               </p>
               <p>

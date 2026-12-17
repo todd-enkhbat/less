@@ -1,12 +1,12 @@
-# LESS
+# HOURS
 
 **Consume less. Utilise more.**
 
 [Open the public app](https://todd-enkhbat.github.io/less/) · [Weekly Mirror](https://todd-enkhbat.github.io/less/#mirror/week) · [Development record](docs/development.md) · [Test evidence](docs/testing.md) · [Project milestone](https://github.com/todd-enkhbat/less/milestone/1)
 
-LESS is a mobile-first prototype for reflecting on social media time and doing something with the ideas we save. It never connects to a social account or monitors the device in the background.
+HOURS is a mobile-first prototype for reflecting on social media time and doing something with the ideas we save. It never connects to a social account or monitors the device in the background.
 
-[![LESS dashboard showing a sample day and a suggestion to try a saved recipe](docs/screens/10-dashboard.png)](https://todd-enkhbat.github.io/less/)
+[![HOURS dashboard showing a sample day and a suggestion to try a saved recipe](docs/screens/16-hours.png)](https://todd-enkhbat.github.io/less/)
 
 ## One total, two experiences
 
@@ -20,7 +20,7 @@ The [weekly demo](https://todd-enkhbat.github.io/less/#mirror/week) includes two
 | Time that felt unintentional | 0m | 1h 45m |
 | Satisfaction and sense of control | Both 5/5 | Both 1/5 |
 
-LESS calculates the difference from the plan. Only the person using the app can supply the second estimate. Leaving it blank excludes that day from the unintentional time average. Entering zero includes it.
+HOURS calculates the difference from the plan. Only the person using the app can supply the second estimate. Leaving it blank excludes that day from the unintentional time average. Entering zero includes it.
 
 [![Seven-day comparison and two equal-duration days with different ratings](docs/screens/11-week.png)](https://todd-enkhbat.github.io/less/#mirror/week)
 

@@ -2,6 +2,10 @@
 
 [Public app](https://todd-enkhbat.github.io/less/) · [Version history](https://github.com/todd-enkhbat/less/commits/main/) · [Project tracker](https://github.com/todd-enkhbat/less/milestone/1) · [Screenshots](screens/)
 
+## 16 December 2026 · HOURS
+
+The app now uses the name HOURS and greets Steven in the fictional demo. The current [dashboard](screens/16-hours.png), [phone view](screens/17-hours-phone.png) and [receipt](screens/18-hours-receipt.png) show the updated identity. Earlier screenshots preserve each stage as it appeared. The published address and browser storage keys remain unchanged to preserve shared links and saved entries.
+
 ## 16 December 2026 · First working draft
 
 The starting question was whether a person can tell what they received for their attention, then use something they already saved. Duration alone cannot tell us whether a session was worthwhile. The first design pairs a time comparison with a question and lets the person supply the judgement.

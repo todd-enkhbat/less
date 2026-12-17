@@ -1,5 +1,9 @@
 # Verification record
 
+## 16 December 2026 · HOURS branding
+
+All 12 Node and 20 local Chromium checks passed. Two additional checks cover the default name on phone and desktop. A saved demo using the old default shows Steven, while an identically named personal profile retains its name.
+
 ## 16 December 2026 · Weekly Mirror and expanded receipts
 
 [Revision 7e10b0e](https://github.com/todd-enkhbat/less/commit/7e10b0e) · [Successful Pages deployment](https://github.com/todd-enkhbat/less/actions/runs/49973096536) · [Live comparison](https://todd-enkhbat.github.io/less/#mirror/week)

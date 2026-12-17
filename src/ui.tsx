@@ -24,8 +24,8 @@ export type Shared = {
 };
 export function Logo() {
   return (
-    <a className="logo" href="#home" aria-label="LESS home">
-      LESS
+    <a className="logo" href="#home" aria-label="HOURS home">
+      HOURS
     </a>
   );
 }

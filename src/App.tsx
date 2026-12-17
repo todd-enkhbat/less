@@ -30,8 +30,11 @@ function load(sample: boolean) {
   if (raw)
     try {
       const d = JSON.parse(raw);
-      if (d && Array.isArray(d.items) && d.reports && Array.isArray(d.log))
+      if (d && Array.isArray(d.items) && d.reports && Array.isArray(d.log)) {
+        // Keep the original storage keys and migrate only the old sample name.
+        if (sample && d.name === "Maya") d.name = "Steven";
         return d as Data;
+      }
     } catch {
       /* do not overwrite an unreadable record on startup */
     }
@@ -67,7 +70,7 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.title =
-      (nav.find(([key]) => key === route)?.[1] || "Home") + " · LESS";
+      (nav.find(([key]) => key === route)?.[1] || "Home") + " · HOURS";
     window.scrollTo(0, 0);
     if (location.hash && (!sub || sub === "week" || sub === "setup"))
       main.current?.focus({ preventScroll: true });

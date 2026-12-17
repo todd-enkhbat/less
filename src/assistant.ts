@@ -47,7 +47,7 @@ export function disclosure(ai: Engine, what: string) {
     return (
       "Choosing Gemini sends " +
       what +
-      " to Google through the LESS server. Omit sensitive details."
+      " to Google through the HOURS server. Omit sensitive details."
     );
   return "Local mode uses on-device text recognition and simple rules. Generative AI is off.";
 }

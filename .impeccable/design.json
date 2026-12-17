@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-12-17T03:41:16Z",
-  "title": "Design System: LESS",
+  "title": "Design System: HOURS",
   "extensions": {
     "colorMeta": {
       "olive": {
@@ -411,7 +411,7 @@
   ],
   "narrative": {
     "northStar": "The Illustrated Daily Almanac",
-    "overview": "LESS makes a day easy to read. The large total and the smaller intention sit together on cream paper. A sage panel gives the reader space to reflect on what that time meant.\n\nFine rules separate entries. A landscape sits along the bottom of the illustrated panel, leaving clear space for the question above it. Photographs show the specific ideas someone saved.",
+    "overview": "HOURS makes a day easy to read. The large total and the smaller intention sit together on cream paper. A sage panel gives the reader space to reflect on what that time meant.\n\nFine rules separate entries. A landscape sits along the bottom of the illustrated panel, leaving clear space for the question above it. Photographs show the specific ideas someone saved.",
     "keyCharacteristics": [
       "Serif headings and totals paired with plain sans serif controls.",
       "Olive marks for selections and chart values.",

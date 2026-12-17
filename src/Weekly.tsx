@@ -260,7 +260,7 @@ function WeekView({
           </small>
           <details className="method">
             <summary>
-              How LESS reads your week <ChevronDown size={17} />
+              How HOURS reads your week <ChevronDown size={17} />
             </summary>
             <small>
               Each period ends on the date shown. Changes compare daily averages
@@ -268,9 +268,9 @@ function WeekView({
               unknown.
             </small>
             <small>
-              LESS counts repeated answers on this device. It compares days with
-              the same total and different satisfaction ratings when available.
-              Any AI interpretation is labelled separately.
+              HOURS counts repeated answers on this device. It compares days
+              with the same total and different satisfaction ratings when
+              available. Any AI interpretation is labelled separately.
             </small>
             <a className="text" href="#profile/privacy">
               Privacy and AI <ArrowRight size={14} />
