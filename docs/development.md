@@ -38,6 +38,41 @@ The product concept, feature requirements, tagline and design direction came fro
 
 The fictional reports and automated checks demonstrate software behaviour. They provide no evidence that LESS changes a person's habits. No consumer interviews or independent usability results were supplied. The project owner should record their own decisions and reflections, verify the applicable course rules and disclose assistance as required.
 
+## 16 December 2026 · A second pass on intentional use
+
+[Working revision](https://github.com/todd-enkhbat/less/commit/7e10b0e) · [Updated dashboard](screens/10-dashboard.png) · [Open the weekly Mirror](https://todd-enkhbat.github.io/less/#mirror/week)
+
+The follow-up design discussion raised a question about measurement. If a person spends 90 minutes online after planning 30, what can a dashboard safely say? The difference is 60 minutes. The person might have chosen to stay, lost track of time, or done a bit of both. LESS now asks for a separate estimate and accepts either zero or no answer.
+
+### Design decisions
+
+| Question | Decision | How to check it |
+| --- | --- | --- |
+| How can two people have very different experiences in the same time? | Put two fictional three-hour entries in the demo. A drawing lesson met the plan. A short break continued for 150 minutes beyond it, of which the person marked 105 as unintentional. | Open each receipt in [the weekly comparison](screens/11-week.png). Change a rating and revisit the chart. |
+| What does progress mean? | Include satisfaction and control beside time. Surface recurring answers, days that supported chosen priorities and any displaced activity. The person can edit or dismiss a suggested next step. | Change the selected measure and week. Save an idea, edit it on Home and remove it. |
+| Which details need to be collected? | Keep the personal setup optional. Put more detailed questions behind **More context**. Keep a new Library screenshot only by explicit choice. | Skip setup, add a report and leave ratings blank. Save an extracted note without an image. Inspect the exported data. |
+| What belongs in a model request? | Require permission and an explicit action. Send structured answers for weekly analysis, excluding names, app titles, screenshots and written notes. Receipt analysis may use the day's app names and written answers. | Compare the [synthetic cases](ai-cases.md). The automated test simulates a model to check consent, invalid replies and corrections. |
+| Which parts of the concept remain hypotheses? | Keep the LESS identity and existing Library and Offline journeys. Display the proposed subscription and university option separately in Profile. | Check that the prototype offers no payment form or locked routes. Test value and price with participants before committing to either. |
+
+### A receipt that works on a phone
+
+The first expanded receipt listed every field in sequence. At 390 × 844 the reader reached the bottom of the screen before seeing how to answer or save. The revision keeps the key numbers together, collapses the remaining detail and places Reflect and Save in a persistent footer. Reflect moves keyboard focus as well as the viewport. The shortcut changes to Receipt when the form comes into view.
+
+| First attempt | Revised receipt | After choosing Reflect |
+| --- | --- | --- |
+| ![First expanded phone receipt with controls below the viewport](screens/12-receipt-study.png) | ![Revised phone receipt with shortcuts and visible Save](screens/13-receipt-phone.png) | ![Optional answers with a shortcut back to the receipt](screens/14-questions-phone.png) |
+
+[Wide receipt with live preview](screens/15-receipt-wide.png)
+
+### What broke and how it was checked
+
+- Keeping an invisible print copy in the page duplicated a saved note in the browser tests. The print copy now exists only during printing. A Chromium PDF of the fictional day fit on one A4 page with the collapsed fields included.
+- The weekly chart initially supplied an accessible label that differed from the visible time and weekday. The automated accessibility scan flagged this on both layouts. Using the visible words as the name and the full date, value and plan as the description resolved the mismatch.
+- A label-based test could not locate the editable model interpretation. The browser accessibility tree exposed a textbox named Interpretation. The revised test uses that role and name, saves the correction, reloads it and confirms that changing a rating clears the stale interpretation.
+- Earlier personal reports and edits remain in their original browser storage. Existing demo data may lack the new example pair. Opening a private window shows the current fictional week without changing previous work.
+
+Codex implemented and tested these changes from the supplied discussion. These are design decisions and software checks. Consumer reactions and live model quality remain open questions. [Test evidence](testing.md) records the distinction.
+
 ## Continuing the record
 
 Copy this table for each review. Keep raw participant material outside the public repo. Link only anonymised, approved evidence.

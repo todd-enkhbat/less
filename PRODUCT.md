@@ -12,7 +12,7 @@ Working assumption for the first draft is React, TypeScript and Vite, with an op
 
 ## Users
 
-People who scroll, save ideas and wonder what they take away from that time. Audience details await consumer research.
+People who scroll, save ideas and wonder what they take away from that time. The current research hypothesis focuses on adults aged 18–34 who report frequent use. The demo has no age gate. Audience fit remains open.
 
 ## Product Purpose
 
@@ -20,7 +20,7 @@ Help people notice where their attention went, decide what was worthwhile, and t
 
 ## Positioning
 
-The Attention Receipt pairs intended use with reported satisfaction. Offline Mode turns a saved idea into an activity that fits the time available.
+The Attention Receipt distinguishes time over plan from self-reported unintentional use. The weekly Mirror puts both beside satisfaction, control and personal priorities. Offline Mode turns a saved idea into an activity that fits the time available.
 
 ## Operating Context
 
@@ -36,7 +36,7 @@ LESS. Consume less. Utilise more. Calm editorial voice. Never treat a long sessi
 
 ## Evidence on Hand
 
-An initial concept and feature brief. No original participant reports or research findings. All examples must be clearly marked as fictional.
+An initial concept and a follow-up design discussion. The £4.99 monthly proposal and potential university sponsorship are hypotheses. No original participant reports or research findings. All examples must be clearly marked as fictional.
 
 ## Product Principles
 

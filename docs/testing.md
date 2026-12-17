@@ -1,8 +1,28 @@
 # Verification record
 
+## 16 December 2026 · Weekly Mirror and expanded receipts
+
+[Revision 7e10b0e](https://github.com/todd-enkhbat/less/commit/7e10b0e) · [Successful Pages deployment](https://github.com/todd-enkhbat/less/actions/runs/49973096536) · [Live comparison](https://todd-enkhbat.github.io/less/#mirror/week)
+
+The production build and 12 Node tests passed, including [five checks for interpretation and aggregation](../tests/insights.test.mjs). The [nine browser scenarios](../tests/app.spec.ts) ran at 1440 × 1000 and 390 × 844. All 18 passed locally and all 18 passed again against the public URL in fresh Chromium contexts.
+
+| Area | Observation |
+| --- | --- |
+| Weekly comparisons | Enter selected a chart day. Both three-hour receipts opened from the same week. Editing control updated the corresponding point. Previous and Next retained the measure. A chosen step survived reload, editing and removal. |
+| Personal reports | A 75-minute intention became the default for a new report. A 90-minute entry rejected 91 unintentional minutes and accepted 7. Home showed 15 minutes over plan and 7 felt unintentional. Reducing the report to 4 minutes warned and cleared the invalid estimate. Export, individual deletion and personal reset succeeded. |
+| Missing answers | A recorded zero counted towards its measure. Missing answers were excluded. A day with no estimate showed no data for that measure. The test period crossed a year boundary. |
+| Screenshot retention | Actual local OCR read a synthetic report. A second upload to the Library saved a text-only item with the default setting. No image data URL appeared in personal storage. |
+| Optional AI | A simulated browser model received no request until consent and a separate click. The client rejected an incomplete reply, retried and excluded names, app titles and free text from weekly input. A corrected receipt interpretation survived reload and was cleared when a rating changed. |
+| Accessibility and layout | Axe scan results were clear for the five main destinations, weekly Mirror, receipt, setup, privacy and membership under the WCAG 2.0 and 2.1 A/AA tags. Browser inspections at widths of 320, 390, 820 and 1440 pixels found no horizontal overflow in the inspected dashboard, receipt, chart and profile layouts. |
+| Print | The sample receipt produced one A4 page in Chromium. Extracted PDF text included the day details, sense of control and proposed action. Long notes and other print engines can paginate differently. |
+
+The Gemini server test used a substituted response. The device model test also used a substitute. No real generative inference was verified. The [four evaluation inputs](ai-cases.md) are ready for a separate run with a live model.
+
+## First draft
+
 **16 December 2026, New York time** · [App revision e90d904](https://github.com/todd-enkhbat/less/commit/e90d904) · [Successful deployment](https://github.com/todd-enkhbat/less/actions/runs/49969279809)
 
-## Automated checks
+### Automated checks
 
 The seven [logic](../tests/model.test.mjs) and [server](../tests/server.test.mjs) tests passed. They cover recognised app rows, missing and zero days, date boundaries, grouping and similarity, satisfaction, missing credentials, invalid requests and a simulated Gemini response.
 
