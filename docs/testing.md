@@ -1,5 +1,24 @@
 # Verification record
 
+## 16 December 2026 · Time Studio, loading and weekly review
+
+[Working revision](https://github.com/todd-enkhbat/less/commit/43e7592) · [Deployment](https://github.com/todd-enkhbat/less/actions/runs/49976890253) · [Time Studio](https://todd-enkhbat.github.io/less/#mirror/studio)
+
+The production build and 15 Node tests passed. All 28 browser checks passed locally and again on the live site. Fourteen scenarios ran on desktop and phone-sized Chromium. [Additional logic tests](../tests/studio.test.mjs) cover cumulative totals, duplicate platform names, simulation boundaries and clock arithmetic.
+
+| Test | Observed result |
+| --- | --- |
+| First load | With motion enabled, blocking the entry script exposed a retry button. Restoring the request and pressing Try again returned to the dashboard. |
+| Image reading | Real local text recognition on a synthetic image emitted reader setup, English model loading and recognition events. Three rows totalled 127 minutes. The preview updated without a save. |
+| Calculation | Enter began the visualisation. Pause, Previous, Next and Resume exposed the first two sums. The largest platform accounted for 38.8% of 196 minutes. |
+| Plan | The keyboard changed 15 to 16 minutes. Four days gave 64 minutes a week. Confirming the new three-hour default left the original 150-minute daily intention unchanged. |
+| Offline | A five-minute suggestion opened from the simulator. The countdown decreased, paused, survived reload, resumed and reset. The activity appeared in the journal after explicit logging. |
+| Weekly review | The preview excluded the private journal note both before and after opting in to activity titles. A separate print check produced a one-page A4 PDF of the sample week in Chromium. Longer reports can span multiple pages. |
+| Accessibility | Automated axe checks found no tagged violations on Studio, the review dialog and the timer at the tested sizes. Additional visual checks used 320, 390, 820 and 1440 pixel widths. Phone tests used emulation. |
+
+Loading and calculation playback are distinct. Playback presents local arithmetic on request. Only the text engine provides measured reading progress. The model integration tests continue to use simulated replies.
+
+
 ## 16 December 2026 · HOURS branding
 
 All 12 Node and 20 local Chromium checks passed. Two additional checks cover the default name on phone and desktop. A saved demo using the old default shows Steven, while an identically named personal profile retains its name.

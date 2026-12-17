@@ -2,11 +2,17 @@
 
 **Consume less. Utilise more.**
 
-[Open the public app](https://todd-enkhbat.github.io/less/) · [Weekly Mirror](https://todd-enkhbat.github.io/less/#mirror/week) · [Development record](docs/development.md) · [Test evidence](docs/testing.md) · [Project milestone](https://github.com/todd-enkhbat/less/milestone/1)
+[Open the public app](https://todd-enkhbat.github.io/less/) · [Time Studio](https://todd-enkhbat.github.io/less/#mirror/studio) · [29-second walkthrough](docs/HOURS-walkthrough.mp4) · [Weekly Mirror](https://todd-enkhbat.github.io/less/#mirror/week) · [Development record](docs/development.md) · [Test evidence](docs/testing.md) · [Project milestone](https://github.com/todd-enkhbat/less/milestone/1)
 
 HOURS is a mobile-first prototype for reflecting on social media time and doing something with the ideas we save. It never connects to a social account or monitors the device in the background.
 
-[![HOURS dashboard showing a sample day and a suggestion to try a saved recipe](docs/screens/16-hours.png)](https://todd-enkhbat.github.io/less/)
+[![HOURS dashboard showing a sample day and a suggestion to try a saved recipe](docs/screens/19-home-studio.png)](https://todd-enkhbat.github.io/less/)
+
+## Follow the calculation
+
+Open [Time Studio](https://todd-enkhbat.github.io/less/#mirror/studio) and choose **Play calculation**. Pause on a step or select a platform to see how much of the day it accounted for. Adjust minutes and days per week to see how much time you could set aside. The projection updates locally and leaves the recorded day untouched.
+
+Try a saved idea that fits the time window. An optional timer in Offline Mode can pause, resume and survive reloads in the same browser. The [weekly Mirror](https://todd-enkhbat.github.io/less/#mirror/week) has a **Weekly review** button for printing or saving a PDF with the browser print dialog. Journal notes are excluded.
 
 ## One total, two experiences
 
@@ -87,13 +93,15 @@ The site serves its own fonts, artwork and OCR files. A saved link is opened onl
 | --- | --- |
 | Demo reports, calculations, categories and matching | [src/model.ts](src/model.ts) |
 | Navigation, storage, personal settings | [src/App.tsx](src/App.tsx), [src/ui.tsx](src/ui.tsx), [src/Settings.tsx](src/Settings.tsx) |
+| Calculation playback, projections and timer | [src/Studio.tsx](src/Studio.tsx), [src/timeMath.ts](src/timeMath.ts) |
+| Reading progress and weekly print view | [src/Progress.tsx](src/Progress.tsx), [src/Review.tsx](src/Review.tsx) |
 | Chart and dashboard | [src/Home.tsx](src/Home.tsx) |
 | Report editor, daily and weekly Mirror | [src/Mirror.tsx](src/Mirror.tsx), [src/Weekly.tsx](src/Weekly.tsx) |
 | Receipt, questions and actions | [src/Receipt.tsx](src/Receipt.tsx), [src/Reflection.tsx](src/Reflection.tsx) |
 | Interpretation, weekly comparisons and analysis inputs | [src/insights.ts](src/insights.ts) |
 | Saved content and activity rules | [src/Library.tsx](src/Library.tsx), [src/Offline.tsx](src/Offline.tsx) |
 | Prompts and model adapter | [src/prompts.ts](src/prompts.ts), [src/assistant.ts](src/assistant.ts), [api/assistant.ts](api/assistant.ts) |
-| Typography, layout and motion | [src/style.css](src/style.css), [src/reflection.css](src/reflection.css) |
+| Typography, layout and motion | [src/style.css](src/style.css), [src/reflection.css](src/reflection.css), [src/studio.css](src/studio.css) |
 
 The [product brief](PRODUCT.md) records the open research questions. The [development record](docs/development.md) explains the role of AI assistance and the difference between sample data and evidence.
 

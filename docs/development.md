@@ -2,6 +2,35 @@
 
 [Public app](https://todd-enkhbat.github.io/less/) · [Version history](https://github.com/todd-enkhbat/less/commits/main/) · [Project tracker](https://github.com/todd-enkhbat/less/milestone/1) · [Screenshots](screens/)
 
+## 16 December 2026 · Showing the work
+
+[Time Studio](https://todd-enkhbat.github.io/less/#mirror/studio) · [Implementation](https://github.com/todd-enkhbat/less/commit/43e7592) · [Updated Home](screens/19-home-studio.png)
+
+The [29-second walkthrough](HOURS-walkthrough.mp4) records the fictional demo in Chromium, from the launch screen through the calculation and into a timed sketching activity. The recording held the initial script for 880 milliseconds to make the launch visible.
+
+The design question was how to let someone inspect the reasoning behind a screen time total. The first draft showed a total and a chart. The new version lets the reader check each input, follow the addition and try an alternative. It keeps the original report separate from the experiment.
+
+### Which waits should be visible?
+
+| Launch | Real text recognition | Editable result |
+| --- | --- | --- |
+| ![Opening screen with an orbiting marker](screens/22-launch.png) | ![Reading a fictional screenshot on device](screens/23-reading.png) | ![Three editable entries and the sum of their minutes](screens/24-report.png) |
+
+The launch screen appears while the app loads. The first render dismisses it. A retry control covers failed requests and slow connections. For the launch capture, the browser test held the application script so the intermediate state could be inspected. The production app has no minimum wait.
+
+The screenshot reader emits stages for reader startup, loading the English model and recognising text. The progress bar is indeterminate until the recognition engine provides a fraction. A test captured an editor briefly showing the dashboard underneath. Removing the translucent opening frame and preventing focus changes from replaying the transition kept the text readable.
+
+### Inspecting and using the result
+
+[![Time Studio showing the four platform totals and a projection for five days a week](screens/20-time-studio.png)](https://todd-enkhbat.github.io/less/#mirror/studio)
+
+- **Calculation playback.** In the fictional report, 76 + 51 + 39 + 30 = 196 minutes. Each segment shows the corresponding share. The calculation runs immediately on the device. Playback visualises the steps on request. The first version ran continuously. Pause, Previous and Next let the user inspect one step at a time. [Phone view](screens/21-calculation.png)
+- **Planning.** Setting aside 30 minutes on five days would allow 150 minutes per week, or ten hours over four weeks. This is conditional on repeating the choice. No savings have been measured. Only a confirmed change updates the starting intention for future reports.
+- **Offline use.** The selected window filters saved ideas and can be sent to Offline Mode. A voluntary [timer](screens/25-timer.png) uses the device clock so leaving the tab does not lose the countdown. It stays silent. Completion is logged by the person. Journal durations remain labelled as planned time.
+- **Documentation.** The [weekly review](screens/26-weekly-review.png) previews the printable report. It includes coverage, daily values, averages and an offline summary. Journal notes, app names and screenshots stay out. Activity titles and a saved next step are opt-in.
+
+Codex designed, implemented and tested this iteration from a request for a richer app and visible calculations. The sample data and recorded browser checks demonstrate software behaviour. Whether a person finds the explanation helpful still needs user research.
+
 ## 16 December 2026 · HOURS
 
 The app now uses the name HOURS and greets Steven in the fictional demo. The current [dashboard](screens/16-hours.png), [phone view](screens/17-hours-phone.png) and [receipt](screens/18-hours-receipt.png) show the updated identity. Earlier screenshots preserve each stage as it appeared. The published address and browser storage keys remain unchanged to preserve shared links and saved entries.
