@@ -3,6 +3,12 @@ name: LESS
 description: An illustrated daily almanac for attention and saved ideas.
 colors:
   olive: "#505e39"
+  chart-actual: "#717f54"
+  chart-intended: "#deceb9"
+  chart-outline: "#928068"
+  chart-label: "#303a24"
+  desk: "#f5f4ec"
+  rule: "#b8bca9"
   olive-hover: "#384528"
   sage: "#eef0df"
   tint: "#edf0e4"
@@ -30,6 +36,11 @@ typography:
     fontWeight: 445
     lineHeight: 1.15
     letterSpacing: "-0.04em"
+  compact-amount:
+    fontFamily: "News, Georgia, serif"
+    fontSize: "2.5rem"
+    fontWeight: 450
+    lineHeight: 1.1
   headline:
     fontFamily: "News, Georgia, serif"
     fontSize: "1.65rem"
@@ -57,12 +68,28 @@ typography:
     fontSize: "0.92rem"
     fontWeight: 560
     lineHeight: 1.5
+  supporting:
+    fontFamily: "DM, sans-serif"
+    fontSize: "0.85rem"
+    fontWeight: 450
+    lineHeight: 1.45
+  caption:
+    fontFamily: "DM, sans-serif"
+    fontSize: "0.8rem"
+    fontWeight: 450
+    lineHeight: 1.4
+  axis:
+    fontFamily: "DM, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 560
+    lineHeight: 1.3
   field:
     fontFamily: "DM, sans-serif"
     fontSize: "1rem"
     fontWeight: 420
     lineHeight: 1.4
 rounded:
+  mark: "4px"
   field: "9px"
   image: "12px"
   card: "16px"
@@ -188,6 +215,8 @@ Round the corners of panels, images and fields in decreasing sizes. Use pill sha
 - **Inputs** keep their label above the field. Filters fill with olive when selected. Satisfaction uses five equal buttons with the same selected treatment.
 - **Navigation** pairs line icons with text. The active desktop link has an olive underline. On phones, all five destinations sit at the bottom and the active icon gains weight.
 - **Charts** reveal exact times on hover, focus or tap. Arrow keys move between bars. Missing reports have an explicit label. An empty day offers an action to add a report.
+- **Weekly Mirror** pairs olive bars for actual time with sand for intended time. Actual always comes first. A chosen day has a tinted background and a text summary. Narrow screens use hours and minutes in h:mm form. All seven days have keyboard-accessible labels and descriptions.
+- **Reflection controls** use five uncoloured ratings with a dark selected state. Selecting a rating again clears it. The phone receipt keeps Save in reach and switches its shortcut from Reflect to Receipt as the reader scrolls.
 - **Attention receipt** aligns durations along the right edge between dashed rules. The dialog opens with a brief paper reveal (280ms). At 530px and below, dialogs sit against the bottom edge. Reduced motion removes animation and transitions.
 
 ## Do's and Don'ts

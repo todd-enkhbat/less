@@ -1,0 +1,999 @@
+:root {
+  --sand: #deceb9;
+  --dark: #303a24;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.delta {
+  margin: 2px 0 0 22px;
+  font-size: 0.85rem;
+  color: var(--olive);
+  font-weight: 570;
+}
+.mirrorLinks,
+.mirrorSwitch,
+.weekTools,
+.weekNav,
+.weekNav span,
+.legend,
+.legend span,
+.comparisonRow,
+.consent label,
+.intentPlan h3,
+.interpret h3,
+.weekAmount,
+.conceptLink {
+  display: flex;
+  align-items: center;
+}
+.mirrorLinks {
+  flex-wrap: wrap;
+  column-gap: 20px;
+  position: relative;
+  z-index: 1;
+}
+.mirrorLinks .text {
+  font-size: 0.92rem;
+  gap: 5px;
+}
+.insight {
+  padding-bottom: 30%;
+}
+.mirrorSwitch {
+  gap: 24px;
+  margin-top: 14px;
+}
+.mirrorSwitch .date {
+  margin-top: 0;
+}
+.mirrorSwitch a {
+  text-align: center;
+  padding: 6px 16px;
+  border-radius: 28px;
+  font-size: 0.92rem;
+  font-weight: 550;
+  color: var(--muted);
+}
+.mirrorSwitch a[aria-current] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 4px #33391b20;
+}
+.weekNav {
+  gap: 10px;
+  margin-left: -9px;
+}
+.weekNav span {
+  gap: 10px;
+  font-weight: 540;
+}
+.weekNav span svg {
+  color: var(--olive);
+}
+.weekTools {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 0 0 15px;
+}
+.weekLayout {
+  align-items: start;
+}
+.weekTabs button {
+  font-size: 0.85rem;
+  padding-inline: 14px;
+}
+.weekAmount {
+  gap: 19px;
+  margin: 5px 0;
+}
+.weekAmount > span {
+  font:
+    450 2.9rem/1.1 News,
+    serif;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+.weekAmount strong {
+  font-weight: 570;
+  font-size: 0.92rem;
+}
+.legend {
+  font-size: 0.8rem;
+  gap: 18px;
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.legend span {
+  gap: 7px;
+}
+.legend i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 4px;
+  background: var(--olive);
+}
+.legend .sand,
+.stems .sand {
+  background: var(--sand);
+  box-shadow: inset 0 0 0 1px #928068;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+.columns button {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  align-items: stretch;
+  padding: 9px 0 10px;
+  border-radius: 9px;
+  position: relative;
+  min-width: 0;
+  color: var(--muted);
+}
+.columns button[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--dark);
+}
+.columns button[aria-pressed="true"] .weekDay {
+  font-weight: 750;
+}
+.scaleValue,
+.weekDay {
+  font-size: 0.8rem;
+  text-align: center;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.scaleValue {
+  font-weight: 580;
+  color: var(--dark);
+}
+.stems {
+  height: 155px;
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+.stems b {
+  display: block;
+  width: 25%;
+  max-width: 19px;
+  background: #717f54;
+  border-radius: 4px 4px 0 0;
+  min-height: 2px;
+}
+.stems b:only-child {
+  width: 43%;
+  max-width: 34px;
+}
+.columns button[aria-pressed="true"] b:first-child {
+  background: var(--olive);
+}
+.method {
+  border-bottom: 0;
+}
+.method small + small {
+  margin-top: 8px;
+}
+.method a {
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+.method summary {
+  padding-bottom: 0;
+  font-size: 0.85rem;
+}
+.method[open] summary {
+  padding-bottom: 11px;
+}
+.dayDetail {
+  border-block: 1px solid var(--line);
+  padding: 11px 0 19px;
+}
+.dayDetail dl {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  gap: 12px 8px;
+  margin: 12px 0;
+}
+.dayDetail dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+dd {
+  margin: 0;
+}
+.dayDetail dd {
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-top: 3px;
+}
+.weekLayout .story h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 1.65rem;
+  text-wrap: pretty;
+}
+.weekLayout .story h2 svg {
+  color: var(--olive);
+}
+.weekLayout .story {
+  gap: 15px;
+}
+.weekLayout .story .reading {
+  font-size: 1.39rem;
+  line-height: 1.35;
+}
+.comparisonRow {
+  padding: 12px 0 0;
+  border-top: 1px solid #b8bca9;
+  gap: 12px;
+  justify-content: space-between;
+  text-align: left;
+}
+.comparisonRow span:first-child {
+  flex: 1;
+}
+.comparisonRow span:nth-child(2) {
+  text-align: right;
+}
+.comparisonRow b,
+.comparisonRow strong {
+  font-weight: 600;
+}
+.comparisonRow small {
+  margin-top: 3px;
+  font-size: 0.8rem;
+}
+.comparisonRow strong {
+  display: block;
+  font:
+    480 1.5rem/1 News,
+    serif;
+}
+.story ul {
+  padding: 0 0 0 18px;
+  margin: 0;
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+.story li + li {
+  margin-top: 7px;
+}
+.story li::marker {
+  color: var(--olive);
+}
+.story li {
+  padding-left: 2px;
+}
+.intentPlan,
+.interpret {
+  display: grid;
+  gap: 11px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.intentPlan h3,
+.interpret h3 {
+  gap: 9px;
+}
+.intentPlan svg,
+.interpret svg {
+  color: var(--olive);
+}
+.intentPlan p {
+  color: var(--dark);
+}
+.intentPlan .secondary {
+  color: var(--muted);
+  font-weight: 500;
+}
+.intentPlan .text {
+  font-size: 0.85rem;
+  gap: 5px;
+}
+.intentPlan .choices {
+  gap: 8px 17px;
+}
+.savedAction,
+.onboard {
+  padding: 19px 28px;
+  border-radius: 16px;
+  background: var(--tint);
+  margin-bottom: 20px;
+}
+.savedAction .intentPlan {
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 20px;
+}
+.savedAction .intentPlan:has(textarea) {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+.onboard .choices {
+  flex-shrink: 0;
+}
+.onboard p {
+  margin-top: 4px;
+}
+.setup {
+  max-width: 630px;
+  margin: auto;
+}
+.setup > .text {
+  margin-top: 16px;
+}
+.consent label {
+  display: flex !important;
+  gap: 9px;
+  cursor: pointer;
+  align-items: flex-start;
+}
+.consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin: 2px 0 0;
+  padding: 0;
+}
+.consent small {
+  margin-top: 8px;
+}
+.conceptLink small {
+  margin-top: 5px;
+}
+.membership section {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 19px;
+}
+.membership h3 svg {
+  margin-right: 8px;
+}
+fieldset > .filters,
+.duo {
+  margin-top: 9px;
+}
+.duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.duo label,
+.duo select,
+.duo input {
+  min-width: 0;
+}
+.duo label {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: space-between;
+}
+details {
+  border-block: 1px solid var(--line);
+}
+details[open] {
+  padding-bottom: 16px;
+}
+summary {
+  font-size: 0.92rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  color: var(--olive);
+  font-weight: 600;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+details[open] summary svg {
+  transform: rotate(180deg);
+}
+details + small,
+.experience .duo + small {
+  margin-top: -7px;
+}
+dialog.receipt {
+  --desk: #f5f4ec;
+  width: min(calc(100% - 40px), 1010px);
+  max-width: none;
+  background: var(--desk);
+  max-height: 94dvh;
+  scroll-padding-block: 78px 89px;
+}
+.receipt .sheet {
+  padding: 0 31px;
+}
+.receipt .sheet > .spread:first-child {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--desk);
+  padding: 24px 0 15px;
+  margin: 0 0 6px;
+}
+.receiptGrid {
+  display: grid;
+  padding-bottom: 16px;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 4%;
+  align-items: start;
+}
+.receiptGrid form {
+  min-width: 0;
+  padding: 3px 0 0;
+}
+.paper {
+  background: var(--surface);
+  padding: 27px 29px 34px;
+  position: relative;
+  overflow-wrap: anywhere;
+  border-radius: 4px 4px 0 0;
+  filter: drop-shadow(0 5px 6px #453d200a);
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.paper::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background:
+    linear-gradient(135deg, var(--surface) 50%, transparent 50%) left top/14px
+      14px repeat-x,
+    linear-gradient(225deg, var(--surface) 50%, transparent 50%) left top/14px
+      14px repeat-x;
+}
+.paper > .spread:first-child svg {
+  color: var(--olive);
+}
+.ticketDate {
+  margin-top: 10px;
+}
+.paper .logo {
+  font-size: 1.65rem;
+}
+.paper dl {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.paper dl .spread {
+  padding: 3px 0;
+  gap: 12px;
+}
+.paper dl .field0 {
+  font:
+    470 1.56rem/1.1 News,
+    serif;
+  letter-spacing: -0.02em;
+  margin-bottom: 4px;
+}
+.paper dl .field3 {
+  margin: 8px 0 4px;
+  padding-top: 12px;
+  border-top: 1px dashed #b8bca9;
+  color: var(--olive);
+  font-weight: 650;
+}
+.paper .ticket {
+  font-size: 0.92rem;
+}
+.paper .ticket span {
+  white-space: normal;
+}
+.paper dd,
+.paper .ticket b {
+  text-align: right;
+  font-weight: 560;
+}
+.paper .ticket b {
+  white-space: nowrap;
+}
+.paper .notes,
+.paper .interpret p {
+  font-size: 0.92rem;
+}
+.paper .notes {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.interpret {
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px dashed #b8bca9;
+}
+.interpret p.meaning {
+  font:
+    425 1.26rem/1.3 News,
+    serif;
+  color: var(--dark);
+}
+.receiptGrid .experience {
+  gap: 16px;
+}
+.receiptGrid form > .intentPlan {
+  margin: 20px 0;
+}
+.receiptGrid legend {
+  font-size: 0.92rem;
+}
+.receiptGrid .ratings button {
+  background: var(--surface);
+}
+.receiptGrid .ratings button[aria-pressed="true"] {
+  background: var(--olive);
+}
+.receiptGrid .stack h3 + small {
+  margin-top: 6px;
+}
+.receiptGrid .filters {
+  gap: 6px;
+}
+.receiptGrid .filters button {
+  font-size: 0.85rem;
+  padding: 8px 13px;
+}
+.receiptTools {
+  position: sticky;
+  bottom: 0;
+  padding: 14px 0 18px;
+  z-index: 2;
+  justify-content: flex-end;
+  background: var(--desk);
+  border-top: 1px solid var(--line);
+  gap: 18px;
+}
+
+.receiptGrid .stack .text {
+  font-size: 0.85rem;
+}
+.printOnly {
+  display: none;
+}
+.felt {
+  margin: 2px 0 0 22px;
+  font-size: 0.8rem;
+}
+
+.receiptGrid form,
+.receiptGrid .paper {
+  scroll-margin-top: 0;
+}
+.receiptGrid form:focus,
+.receiptGrid .paper:focus {
+  outline: none;
+}
+
+.receiptGrid .paper details {
+  margin-top: 12px;
+  border-block-style: dashed;
+}
+.paper summary {
+  font-size: 0.85rem;
+}
+.receipt .jump,
+.shortTime,
+.legend .shortTime {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .columns button:hover,
+  .conceptLink:hover {
+    background: var(--tint);
+  }
+
+  .comparisonRow:hover b,
+  summary:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stems b {
+    transform-origin: bottom;
+    animation: unfold 0.22s var(--ease);
+  }
+  @keyframes unfold {
+    from {
+      transform: scaleY(0.78);
+      opacity: 0.75;
+    }
+  }
+  summary svg {
+    transition: transform 0.18s var(--ease);
+  }
+  html:has(:focus-visible) .stems b {
+    animation: none;
+  }
+}
+
+@media (max-width: 1080px) {
+  .weekTabs {
+    gap: 6px;
+  }
+  .weekTabs button {
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+  .dayDetail dl {
+    grid-template-columns: 1fr 1fr;
+  }
+  .mirrorLinks {
+    column-gap: 14px;
+  }
+  .mirrorLinks .text {
+    font-size: 0.85rem;
+  }
+  .weekLayout .story h2 {
+    font-size: 1.39rem;
+  }
+  .scaleValue {
+    font-size: 0.75rem;
+  }
+  .receipt .sheet {
+    padding-inline: 22px;
+  }
+  .paper {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 900px) {
+  .receiptGrid {
+    gap: 24px;
+  }
+  .receiptGrid .filters button {
+    padding-inline: 9px;
+  }
+  .comparisonRow {
+    gap: 8px;
+  }
+  .comparisonRow small {
+    font-size: 0.75rem;
+  }
+  .weekCard {
+    padding-inline: 17px;
+  }
+  .savedAction .intentPlan {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}
+
+@media (max-width: 800px) {
+  .mirrorLinks .text {
+    font-size: 0.85rem;
+  }
+  .insight {
+    padding-bottom: 26%;
+  }
+  .weekLayout .story h2 {
+    font-size: 1.39rem;
+  }
+  .mirrorSwitch {
+    margin-top: 7px;
+    gap: 16px;
+  }
+  .onboard {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .receiptGrid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  dialog.receipt {
+    width: min(100%, 540px);
+  }
+  .receipt .sheet > .spread:first-child {
+    padding: 16px 0 9px;
+  }
+  .receipt .sheet {
+    padding-inline: 17px;
+  }
+
+  .weekAmount > span {
+    font-size: 2.5rem;
+  }
+  .weekAmount {
+    gap: 12px;
+  }
+  .weekTools {
+    margin-top: -9px;
+  }
+  .receipt .sheet h2 {
+    font-size: 1.65rem;
+  }
+  .receiptGrid form {
+    padding-inline: 3px;
+  }
+  .intentPlan .text {
+    min-height: 40px;
+  }
+  :is(a, button, input, summary, textarea, select) {
+    scroll-margin-block: 80px 100px;
+  }
+  .duo input,
+  .duo select {
+    padding-inline: 9px;
+  }
+  .receipt .jump {
+    display: inline-flex;
+  }
+  .receiptTools {
+    justify-content: space-between;
+    padding-block: 10px calc(10px + env(safe-area-inset-bottom));
+  }
+  .receiptTools .getText {
+    width: 38px;
+    justify-content: center;
+  }
+  .receiptTools .getText span {
+    display: none;
+  }
+  .receiptTools .btn {
+    order: 1;
+  }
+  .receiptTools .jump {
+    margin-right: auto;
+    gap: 5px;
+  }
+  .receiptTools .icon {
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 530px) {
+  .weekTabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .weekTabs button {
+    font-size: 0.85rem;
+  }
+  .columns {
+    gap: 1px;
+  }
+  .columns .scaleValue {
+    font-size: 0.75rem;
+    max-width: 100%;
+    line-height: 1.2;
+    min-height: 1.3em;
+    align-content: end;
+  }
+  .columns button {
+    gap: 7px;
+    padding-top: 5px;
+  }
+  .stems {
+    gap: 2px;
+    height: 112px;
+  }
+  .weekCard {
+    gap: 13px;
+  }
+  .weekNav {
+    gap: 0;
+  }
+  .weekNav span {
+    font-size: 0.85rem;
+  }
+  .weekTools {
+    gap: 1px;
+  }
+  .weekTools small {
+    font-size: 0.8rem;
+  }
+  .legend {
+    font-size: 0.75rem;
+    gap: 12px;
+  }
+  .weekAmount small {
+    font-size: 0.75rem;
+  }
+  .weekAmount strong {
+    font-size: 0.85rem;
+  }
+  .mirrorSwitch {
+    flex-wrap: wrap;
+    gap: 7px 17px;
+  }
+  .mirrorSwitch .date {
+    font-size: 0.75rem;
+  }
+  .mirrorSwitch a {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+  .insight {
+    padding-bottom: 27%;
+  }
+  .paper {
+    padding: 20px;
+  }
+  .receiptTools {
+    gap: 12px;
+  }
+  .receiptTools .btn {
+    padding-inline: 13px;
+    font-size: 0.85rem;
+  }
+  .receiptTools .text {
+    font-size: 0.85rem;
+  }
+
+  .receiptGrid label {
+    font-size: 0.85rem !important;
+  }
+  .receiptGrid .filters button {
+    padding-inline: 10px;
+  }
+  .receiptGrid .duo {
+    gap: 8px;
+  }
+  .receiptGrid .stack {
+    gap: 15px;
+  }
+  .receiptGrid .duo label {
+    font-size: 0.8rem !important;
+  }
+  .receiptGrid .ratings button {
+    min-height: 43px;
+  }
+  .receiptGrid .paper:after {
+    bottom: -6px;
+  }
+  .shortTime,
+  .legend .shortTime {
+    display: inline;
+  }
+  .longTime {
+    display: none;
+  }
+
+  .felt {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .weekAmount {
+    flex-wrap: wrap;
+  }
+  .mirrorLinks {
+    column-gap: 11px;
+  }
+  .mirrorLinks .text {
+    font-size: 0.8rem;
+  }
+  .intro .amount {
+    font-size: 2.5rem;
+  }
+  .weekCard {
+    padding-inline: 13px;
+  }
+  .receiptTools {
+    gap: 6px;
+  }
+  .receiptTools .btn {
+    padding-inline: 10px;
+  }
+  .receiptTools .icon {
+    width: 32px;
+  }
+  .duo {
+    grid-template-columns: 1fr;
+  }
+  .target {
+    gap: 2px;
+    font-size: 0.75rem;
+  }
+  .delta {
+    margin-left: 0;
+  }
+  .felt {
+    margin-left: 0;
+    font-size: 0.75rem;
+  }
+  .receiptTools .jump svg {
+    display: none;
+  }
+  .receiptTools .getText {
+    width: 32px;
+  }
+}
+
+@media print {
+  body:has(.receiptPrint) #root,
+  dialog[open] {
+    display: none !important;
+  }
+  body:has(.receiptPrint) {
+    background: white;
+    overflow: visible;
+    padding: 0;
+  }
+  .printOnly {
+    display: block;
+  }
+  .receiptPrint {
+    margin: 0 auto;
+    max-width: 540px;
+  }
+  .receiptPrint h1 {
+    font-size: 1.65rem;
+  }
+
+  .receiptPrint .paper {
+    padding: 12px 0;
+    filter: none;
+    background: white;
+  }
+  .receiptPrint .paper::after {
+    display: none;
+  }
+  .receiptPrint .spread {
+    break-inside: avoid;
+  }
+  dialog::backdrop {
+    display: none !important;
+  }
+  .receiptPrint .paper dl .spread {
+    padding: 1px 0;
+  }
+  .receiptPrint .ticket {
+    gap: 4px;
+    margin: 8px 0;
+    padding: 6px 0;
+  }
+  .receiptPrint .interpret {
+    margin-top: 10px;
+    padding-top: 8px;
+    gap: 5px;
+  }
+  .receiptPrint h3 {
+    margin: 6px 0;
+  }
+}
+
+@media (min-width: 801px) {
+  .intro:has(+ .weekTools) > div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .intro:has(+ .weekTools) .mirrorSwitch {
+    margin: 0;
+  }
+  .intro:has(+ .weekTools) {
+    padding-bottom: 10px;
+  }
+}

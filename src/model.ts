@@ -1,5 +1,6 @@
+import type { Context } from "./insights.ts";
 export type Usage = { name: string; minutes: number };
-export type Report = {
+export type Report = Context & {
   apps: Usage[];
   intent: number;
   hours?: number[];
@@ -46,9 +47,15 @@ export type Data = {
   items: Item[];
   log: Entry[];
   plan?: Activity;
+  priorities?: string[];
+  reasons?: string[];
+  usualControl?: number;
+  allowAI?: boolean;
+  action?: string;
+  setupDone?: boolean;
 };
 export const art = (key: string) =>
-  import.meta.env.BASE_URL + "art/" + key + ".webp";
+  (import.meta.env?.BASE_URL ?? "/") + "art/" + key + ".webp";
 export const duration = (m: number) =>
   m < 60
     ? m + "m"
@@ -98,8 +105,7 @@ export function week(reports: Data["reports"], date: string) {
     intent: entries.reduce((n, r) => n + r.intent, 0),
   };
 }
-export function demo(): Data {
-  const today = dayKey();
+export function demo(today = dayKey()): Data {
   const reports: Data["reports"] = {};
   const hours = [
     3, 1, 0, 0, 0, 0, 2, 9, 17, 6, 4, 9, 22, 13, 7, 3, 8, 15, 11, 19, 25, 16, 6,
@@ -115,11 +121,98 @@ export function demo(): Data {
     149,
     224,
     161,
-    132,
+    180,
     219,
     185,
-    222,
+    180,
     hours.reduce((a, b) => a + b),
+  ];
+  // All context is fictional. The paired 180-minute reports deliberately differ.
+  const experience: Partial<Report>[] = [
+    {
+      purpose: "Connect",
+      period: "Evening",
+      unintentional: 20,
+      control: 4,
+      experience: "Mixed",
+      aligned: "Relationships",
+      satisfaction: 4,
+      achieved: "Yes",
+      value: "A long call with family.",
+    },
+    {
+      purpose: "Find inspiration",
+      period: "Afternoon",
+      unintentional: 8,
+      control: 4,
+      experience: "Purposeful",
+      aligned: "Creativity",
+      satisfaction: 4,
+      value: "A sketch idea for the weekend.",
+    },
+    {
+      purpose: "Learn",
+      period: "Afternoon",
+      intent: 180,
+      unintentional: 0,
+      control: 5,
+      satisfaction: 5,
+      achieved: "Yes",
+      continued: "No",
+      experience: "Purposeful",
+      displaced: "Nothing",
+      aligned: "Learning",
+      checks: 4,
+      value: "I followed a drawing lesson with a friend.",
+    },
+    {
+      purpose: "Entertainment",
+      period: "Evening",
+      unintentional: 38,
+      control: 3,
+      satisfaction: 3,
+      continued: "Yes",
+      experience: "Mixed",
+      displaced: "Rest",
+      value: "I watched a favourite show.",
+    },
+    {
+      purpose: "Connect",
+      period: "Morning",
+      unintentional: 12,
+      control: 4,
+      satisfaction: 5,
+      experience: "Purposeful",
+      aligned: "Relationships",
+      value: "I caught up with an old friend.",
+    },
+    {
+      purpose: "Entertainment",
+      period: "Evening",
+      intent: 30,
+      unintentional: 105,
+      control: 1,
+      satisfaction: 1,
+      achieved: "Partly",
+      continued: "Yes",
+      experience: "Habitual",
+      displaced: "Rest",
+      checks: 23,
+      value: "I wanted a short break and kept watching.",
+    },
+    {
+      purpose: "Find inspiration",
+      period: "Evening",
+      unintentional: 25,
+      control: 4,
+      satisfaction: 3,
+      experience: "Mixed",
+      aligned: "Creativity",
+      achieved: "Yes",
+      continued: "Yes",
+      checks: 12,
+      value: "I found a recipe I want to cook.",
+    },
   ];
   times.forEach((time, i) => {
     const last = i === times.length - 1;
@@ -134,11 +227,21 @@ export function demo(): Data {
       })),
       hours: last ? hours : undefined,
       satisfaction: last ? undefined : 3 + (i % 3),
-      value: last ? "" : "I found a new idea to try this weekend.",
+      value: "",
+      ...(i < 7
+        ? {
+            unintentional: [18, 24, 10, 70, 54, 30, 20][i],
+            control: [4, 3, 5, 2, 2, 3, 4][i],
+          }
+        : experience[i - 7]),
     };
   });
   return {
     name: "Maya",
+    priorities: ["Creativity", "Relationships", "Learning"],
+    reasons: ["Connect", "Find inspiration"],
+    usualControl: 3,
+    setupDone: true,
     intent: 150,
     reports,
     log: [],

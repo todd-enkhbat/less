@@ -1,3 +1,5 @@
+import { deltaText } from "./insights";
+import { SavedAction } from "./Reflection";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -262,7 +264,7 @@ function Overview({
         <Empty
           title="No report yet"
           text="Add your social apps and the time you spent on them."
-          href="#mirror"
+          href="#mirror/add"
           action="Add a report"
         />
       ) : (
@@ -274,6 +276,12 @@ function Overview({
                 <Timer size={16} />
                 Intended {duration(intent)}
               </span>
+              <small className="delta">{deltaText(amount, intent)}</small>
+              {!weekly && r?.unintentional != null && (
+                <small className="felt">
+                  {duration(r.unintentional)} felt unintentional
+                </small>
+              )}
               {weekly && <small>{w.count} of 7 days recorded</small>}
             </div>
           </div>
@@ -358,6 +366,29 @@ export default function Home(props: Shared & { receipt: () => void }) {
           Add screen time
         </a>
       </div>
+      {!props.demoMode && !data.setupDone && (
+        <section className="onboard spread">
+          <div>
+            <h2>What matters to you?</h2>
+            <p>
+              Choose your priorities and a daily intention. You can change them
+              any time.
+            </p>
+          </div>
+          <div className="choices">
+            <a href="#profile/setup" className="btn">
+              Get started <ArrowRight size={16} />
+            </a>
+            <button
+              className="text"
+              onClick={() => props.save({ setupDone: true })}
+            >
+              Skip
+            </button>
+          </div>
+        </section>
+      )}
+      <SavedAction {...props} />
       <div className="dashboard">
         <Overview {...props} weekly={weekly} setWeekly={setWeekly} />
         <section className="card insight">
@@ -380,9 +411,17 @@ export default function Home(props: Shared & { receipt: () => void }) {
                 ? observe(r) + " " + question(r)
                 : "What brought you to your phone today? A screen time report is a place to start."}
           </p>
-          <a href="#mirror" className="text">
-            Open Mirror <ArrowUpRight size={18} />
-          </a>
+          <div className="mirrorLinks">
+            <a href={weekly ? "#mirror/week" : "#mirror"} className="text">
+              {weekly ? "Review this week" : "Open Mirror"}{" "}
+              <ArrowUpRight size={18} />
+            </a>
+            {!weekly && (
+              <a className="text" href="#mirror/week">
+                <ChartNoAxesColumn size={16} /> Weekly insights
+              </a>
+            )}
+          </div>
         </section>
         <section className="card top">
           <div className="spread">

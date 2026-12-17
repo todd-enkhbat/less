@@ -88,6 +88,13 @@ export async function ask<T extends Task>(
   const textField = z.string().trim().min(1).max(1000),
     title = z.string().trim().min(1).max(100),
     minutes = z.number().int().min(1).max(120);
+  const sentence = z.string().trim().min(1).max(280);
+  const interpretation = z.object({
+    observation: sentence,
+    interpretation: sentence,
+    limitation: sentence,
+    recommendation: sentence.max(240),
+  });
   const schema = {
     report: z.object({
       apps: z
@@ -97,7 +104,8 @@ export async function ask<T extends Task>(
         .max(30),
     }),
     mirror: z.object({ insight: textField, question: textField }),
-    receipt: z.object({ reflection: textField }),
+    receipt: interpretation,
+    weekly: interpretation,
     library: z.object({
       title,
       summary: textField,

@@ -1,8 +1,11 @@
+import { BasicContext } from "./Reflection";
+import { Weekly } from "./Weekly";
+import { forAnalysis, preferences } from "./insights";
 import { useState } from "react";
 import {
   ArrowRight,
   Check,
-  Download,
+  ChevronDown,
   ImagePlus,
   Plus,
   ReceiptText,
@@ -18,12 +21,11 @@ import {
   comparison,
   parseReport,
   rank,
-  reflect,
   total,
   type Report,
   type Usage,
 } from "./model";
-import { Day, download, Empty, Sheet, type Shared } from "./ui";
+import { Day, Empty, Sheet, type Shared } from "./ui";
 import { Platforms, Sun } from "./Home";
 import { ask, compress, disclosure, readText, useJob } from "./assistant";
 export function Status({ pending, error }: { pending: string; error: string }) {
@@ -91,6 +93,8 @@ export function Editor({
     current?.apps || [{ name: "", minutes: 0 }],
   );
   const [intent, setIntent] = useState(String(current?.intent ?? data.intent));
+  const [context, setContext] = useState<Partial<Report>>({});
+  const [deleting, setDeleting] = useState(false);
   const [image, setImage] = useState("");
   const job = useJob();
   const [message, setMessage] = useState("");
@@ -120,7 +124,10 @@ export function Editor({
     );
   }
   return (
-    <Sheet title="Add screen time" close={close}>
+    <Sheet
+      title={current ? "Edit screen time" : "Add screen time"}
+      close={close}
+    >
       <p>
         {label(date)} · Use a daily Screen Time or Digital Wellbeing report.
         Enter social apps only.{demoMode && " Changes here apply to the demo."}
@@ -143,6 +150,17 @@ export function Editor({
             JSON.stringify(rank(apps)) ===
             JSON.stringify(rank(current?.apps || []));
           const next: Report = {
+            ...current,
+            ...context,
+            insight: undefined,
+            question: undefined,
+            analysis: undefined,
+            reflection: undefined,
+            unintentional:
+              current?.unintentional != null &&
+              current.unintentional <= total(apps)
+                ? current.unintentional
+                : undefined,
             apps: rank(apps),
             intent: Number(intent),
             hours: unchanged ? current?.hours : undefined,
@@ -263,17 +281,80 @@ export function Editor({
               onChange={(e) => setIntent(e.target.value)}
             />
           </label>
+          <details>
+            <summary>
+              Usage context (optional)
+              <ChevronDown size={17} />
+            </summary>
+            <BasicContext
+              r={{ ...current, ...context }}
+              change={(patch) => setContext({ ...context, ...patch })}
+            />
+          </details>
+          {current?.unintentional != null &&
+            current.unintentional > total(apps) && (
+              <p className="status">
+                Your previous estimate of unintentional time exceeds this total.
+                Saving clears that estimate.
+              </p>
+            )}
           <button className="btn wide">
             <Check size={18} />
             {current ? "Update report" : "Save report"}
           </button>
+          {current &&
+            (deleting ? (
+              <div className="stack">
+                <p>
+                  Delete the report, receipt and reflection for {label(date)}?
+                  This can’t be undone.
+                </p>
+                <div className="choices">
+                  <button
+                    type="button"
+                    className="text danger"
+                    onClick={() => {
+                      const reports = { ...data.reports };
+                      delete reports[date];
+                      save({ reports });
+                      close();
+                      notify("Report deleted");
+                    }}
+                  >
+                    Confirm deletion
+                  </button>
+                  <button
+                    type="button"
+                    className="text"
+                    onClick={() => setDeleting(false)}
+                  >
+                    Keep report
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                className="text danger"
+                type="button"
+                onClick={() => setDeleting(true)}
+              >
+                <Trash2 size={16} />
+                Delete report
+              </button>
+            ))}
         </fieldset>
       </form>
     </Sheet>
   );
 }
-export function Mirror(props: Shared & { receipt: () => void }) {
-  const { date, data, save, notify, ai, receipt } = props;
+export function Mirror(
+  props: Shared & {
+    receipt: () => void;
+    weekly: boolean;
+    showReceipt: (date: string) => void;
+  },
+) {
+  const { date, data, save, notify, ai, receipt, weekly } = props;
   const r = data.reports[date],
     job = useJob();
   const [answer, setAnswer] = useState(r?.answer ?? "");
@@ -285,14 +366,28 @@ export function Mirror(props: Shared & { receipt: () => void }) {
       <div className="intro spread pagehead">
         <div>
           <h1>Consumption Mirror</h1>
-          <Day {...props} />
+          <div className="mirrorSwitch">
+            <div className="seg">
+              <a href="#mirror" aria-current={!weekly ? "page" : undefined}>
+                Day
+              </a>
+              <a href="#mirror/week" aria-current={weekly ? "page" : undefined}>
+                Week
+              </a>
+            </div>
+            {!weekly && <Day {...props} />}
+          </div>
         </div>
-        <a href="#mirror/add" className="btn">
-          <Plus size={18} />
-          {r ? "Edit screen time" : "Add screen time"}
-        </a>
+        {!weekly && (
+          <a href="#mirror/add" className="btn">
+            <Plus size={18} />
+            {r ? "Edit screen time" : "Add screen time"}
+          </a>
+        )}
       </div>
-      {!r ? (
+      {weekly ? (
+        <Weekly {...props} />
+      ) : !r ? (
         <div className="card">
           <Empty
             title="Start with a single day"
@@ -310,8 +405,19 @@ export function Mirror(props: Shared & { receipt: () => void }) {
               <span className="target">Intended {duration(r.intent)}</span>
             </div>
             <Platforms apps={rank(r.apps)} />
-            <p>{comparison(r)}</p>
-            <button className="rowlink line" onClick={receipt}>
+            <p>
+              {comparison(r)}{" "}
+              {r.unintentional != null
+                ? "You marked " +
+                  duration(r.unintentional) +
+                  " as unintentional."
+                : "How much felt unintentional is up to you."}
+            </p>
+            <button
+              disabled={!!job.pending}
+              className="rowlink line"
+              onClick={receipt}
+            >
               <ReceiptText size={19} />
               View attention receipt
               <ArrowRight size={18} />
@@ -325,6 +431,7 @@ export function Mirror(props: Shared & { receipt: () => void }) {
             <label>
               {question(r)}
               <textarea
+                disabled={!!job.pending}
                 rows={4}
                 maxLength={800}
                 value={answer}
@@ -333,9 +440,16 @@ export function Mirror(props: Shared & { receipt: () => void }) {
               />
             </label>
             <button
+              disabled={!!job.pending}
               className="btn"
               onClick={() => {
-                update({ answer, reflection: undefined });
+                update({
+                  answer,
+                  reflection: undefined,
+                  analysis: undefined,
+                  insight: undefined,
+                  question: undefined,
+                });
                 notify("Reflection saved to your receipt");
               }}
             >
@@ -350,8 +464,12 @@ export function Mirror(props: Shared & { receipt: () => void }) {
                   job.run(
                     "Looking at your day…",
                     () =>
-                      ask(ai, "mirror", { apps: r.apps, intended: r.intent }),
-                    (result) => update({ ...result, answer }),
+                      ask(ai, "mirror", {
+                        ...preferences(data),
+                        ...forAnalysis({ ...r, answer }, true),
+                      }),
+                    (result) =>
+                      update({ ...result, answer, analysis: undefined }),
                   )
                 }
               >
@@ -361,145 +479,14 @@ export function Mirror(props: Shared & { receipt: () => void }) {
             )}
             <small>
               {r.insight ? "AI insight · " : ""}
-              {disclosure(ai, "app times and intention")}
+              {disclosure(
+                ai,
+                "priorities, typical use, app times and reflections",
+              )}
             </small>
           </div>
         </div>
       )}
     </>
-  );
-}
-export function Receipt({
-  data,
-  date,
-  save,
-  notify,
-  close,
-  ai,
-  demoMode,
-}: Shared & { close: () => void }) {
-  const report = data.reports[date];
-  const [r, set] = useState(report);
-  const job = useJob();
-  const change = (patch: Partial<Report>) =>
-    set({ ...r, ...patch, reflection: undefined });
-  const diff = total(r.apps) - r.intent;
-  const text = [
-    "LESS — Attention receipt",
-    label(date),
-    demoMode ? "Demo data" : "Personal report",
-    "",
-    ...rank(r.apps).map((a) => a.name + "  " + duration(a.minutes)),
-    "Total  " + duration(total(r.apps)),
-    "Intended  " + duration(r.intent),
-    "Satisfaction  " + (r.satisfaction ? r.satisfaction + "/5" : "Unrated"),
-    r.answer || "",
-    r.value || "",
-    reflect(r),
-  ].join("\n");
-  return (
-    <Sheet title="Attention receipt" kind="receipt" close={close}>
-      <div className="spread">
-        <small>{label(date)}</small>
-        <small>{demoMode ? "Demo data" : "Personal report"}</small>
-      </div>
-      <div className="ticket">
-        {rank(r.apps).map((a) => (
-          <div className="spread" key={a.name}>
-            {a.name}
-            <span>{duration(a.minutes)}</span>
-          </div>
-        ))}
-      </div>
-      <div className="spread">
-        <b>Total time</b>
-        <b>{duration(total(r.apps))}</b>
-      </div>
-      <div className="spread">
-        Intended<span>{duration(r.intent)}</span>
-      </div>
-      <small>
-        {diff === 0
-          ? "As planned"
-          : duration(Math.abs(diff)) +
-            (diff > 0 ? " over" : " under") +
-            " your intention"}
-      </small>
-      <div className="stack">
-        {r.answer && <p className="answer">{r.answer}</p>}
-        <fieldset>
-          <legend>How satisfying was that time?</legend>
-          <div className="ratings">
-            {[1, 2, 3, 4, 5].map((n) => (
-              <button
-                key={n}
-                aria-pressed={r.satisfaction === n}
-                onClick={() => change({ satisfaction: n })}
-              >
-                {n}
-              </button>
-            ))}
-          </div>
-          <div className="spread">
-            <small>Not at all</small>
-            <small>Very</small>
-          </div>
-        </fieldset>
-        <label>
-          What did you gain?
-          <textarea
-            maxLength={800}
-            rows={2}
-            placeholder="An idea, some rest, a conversation…"
-            value={r.value ?? ""}
-            onChange={(e) => change({ value: e.target.value })}
-          />
-        </label>
-        <p className="answer">
-          {r.reflection && "AI reflection · "}
-          {reflect(r)}
-        </p>
-        {ai !== "local" && (
-          <>
-            <small>{disclosure(ai, "this receipt and reflection")}</small>
-            <button
-              className="text"
-              disabled={!!job.pending || !r.satisfaction}
-              onClick={() =>
-                job.run(
-                  "Reflecting…",
-                  () => ask(ai, "receipt", r),
-                  (v) => set({ ...r, ...v }),
-                )
-              }
-            >
-              <Sparkles size={18} />
-              Reflect with {aiName(ai)}
-            </button>
-          </>
-        )}
-        <Status {...job} />
-        <div className="choices">
-          <button
-            className="btn"
-            disabled={!!job.pending}
-            onClick={() => {
-              save({ reports: { ...data.reports, [date]: r } });
-              close();
-              notify("Receipt saved");
-            }}
-          >
-            Save receipt
-          </button>
-          <button
-            className="btn alt"
-            onClick={() => download("LESS-" + date + ".txt", text)}
-          >
-            <Download size={16} />
-            Download
-          </button>
-        </div>
-      </div>
-    </Sheet>
   );
 }

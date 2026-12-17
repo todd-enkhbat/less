@@ -37,6 +37,7 @@ function Add({
     existing?.category || "",
   );
   const [minutes, setMinutes] = useState(String(existing?.minutes || 30));
+  const [keepImage, setKeepImage] = useState(!!existing?.image);
   const [image, setImage] = useState(existing?.image || "");
   const [info, setInfo] = useState("");
   const [summary, setSummary] = useState(existing?.ai ? existing.summary : "");
@@ -46,7 +47,7 @@ function Add({
     title.trim() ||
     notes.trim().split(/[.\n]/)[0].slice(0, 75) ||
     link.trim().slice(0, 75) ||
-    (image ? "Saved image" : "");
+    (image && keepImage ? "Saved image" : "");
   const type = category || categorise(title + " " + notes + " " + link);
   const others = data.items.filter((i) => i.id !== existing?.id);
   const match =
@@ -95,7 +96,11 @@ function Add({
         onSubmit={(e) => {
           e.preventDefault();
           if (!name) {
-            job.setError("Add an image, title, link or note first.");
+            job.setError(
+              image
+                ? "Add a title, link or note, or choose to keep this image."
+                : "Add an image, title, link or note first.",
+            );
             return;
           }
           if (link && !/^https?:\/\//i.test(link.trim())) {
@@ -107,7 +112,7 @@ function Add({
             title: name,
             notes: notes.trim(),
             url: link.trim(),
-            image,
+            image: keepImage ? image : undefined,
             category: type,
             minutes: Number(minutes),
             summary:
@@ -135,6 +140,7 @@ function Add({
                 "Reading image on this device…",
                 () => load(f),
                 ({ thumbnail, text }) => {
+                  setKeepImage(false);
                   setImage(thumbnail);
                   if (text && !notes) setNotes(text.slice(0, 4000));
                   setInfo(
@@ -147,9 +153,21 @@ function Add({
             }
             clear={() => setImage("")}
           />
+          {uploaded && (
+            <div className="consent">
+              <label>
+                <input
+                  type="checkbox"
+                  checked={keepImage}
+                  onChange={(e) => setKeepImage(e.target.checked)}
+                />
+                Keep a copy of this image in this browser
+              </label>
+            </div>
+          )}
           <small>
-            Images and notes are saved in this browser. Links are stored without
-            fetching the post.
+            Check your notes for personal details before saving. Links are
+            stored without fetching the post.
           </small>
           <label>
             Title
