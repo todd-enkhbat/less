@@ -1,6 +1,7 @@
+import { Progress } from "./Progress";
 import { BasicContext } from "./Reflection";
 import { Weekly } from "./Weekly";
-import { forAnalysis, preferences } from "./insights";
+import { forAnalysis, preferences, deltaText } from "./insights";
 import { useState } from "react";
 import {
   ArrowRight,
@@ -28,14 +29,14 @@ import {
 import { Day, Empty, Sheet, type Shared } from "./ui";
 import { Platforms, Sun } from "./Home";
 import { ask, compress, disclosure, readText, useJob } from "./assistant";
-export function Status({ pending, error }: { pending: string; error: string }) {
+export function Status({
+  pending,
+  error,
+  progress,
+}: Pick<ReturnType<typeof useJob>, "pending" | "error" | "progress">) {
   return (
     <>
-      {pending && (
-        <p className="status" role="status">
-          {pending}
-        </p>
-      )}
+      <Progress pending={pending} progress={progress} />
       {error && (
         <p className="error" role="alert">
           {error}
@@ -108,7 +109,7 @@ export function Editor({
       async () =>
         cloud
           ? (await ask(ai, "report", {}, image)).apps
-          : parseReport(await readText(image)),
+          : parseReport(await readText(image, job.setProgress)),
       (rows) => {
         if (!rows.length) {
           job.setError(
@@ -118,7 +119,12 @@ export function Editor({
         }
         setApps(rows);
         setMessage(
-          "Check the names and minutes before saving. Only the rows below will be kept.",
+          rows.length +
+            " " +
+            (rows.length === 1 ? "entry" : "entries") +
+            " found · " +
+            duration(total(rows)) +
+            ". Check the names and minutes before saving.",
         );
       },
     );
@@ -281,6 +287,34 @@ export function Editor({
               onChange={(e) => setIntent(e.target.value)}
             />
           </label>
+          {apps.length > 0 &&
+            apps.every(
+              (a) =>
+                a.name.trim() && Number.isInteger(a.minutes) && a.minutes >= 0,
+            ) &&
+            intent !== "" &&
+            total(apps) <= 1440 && (
+              <div className="sumPreview">
+                <div className="spread">
+                  <b>Report preview</b>
+                  <small>{deltaText(total(apps), Number(intent))}</small>
+                </div>
+                <div className="sumBar">
+                  {rank(apps).map((a) => (
+                    <i
+                      key={a.name}
+                      style={{
+                        width: (100 * a.minutes) / (total(apps) || 1) + "%",
+                      }}
+                    />
+                  ))}
+                </div>
+                <span>
+                  {apps.map((a) => a.minutes).join(" + ")} = {total(apps)}{" "}
+                  minutes
+                </span>
+              </div>
+            )}
           <details>
             <summary>
               Usage context (optional)
@@ -374,6 +408,7 @@ export function Mirror(
               <a href="#mirror/week" aria-current={weekly ? "page" : undefined}>
                 Week
               </a>
+              <a href="#mirror/studio">Studio</a>
             </div>
             {!weekly && <Day {...props} />}
           </div>

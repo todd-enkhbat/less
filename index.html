@@ -13,8 +13,130 @@
     />
     <link rel="icon" href="./hours.svg" />
     <title>HOURS — Consume less. Utilise more.</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #f8f8f2;
+      }
+      #launch {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: #303e30;
+        color: #fffefa;
+        display: grid;
+        place-content: center;
+        text-align: center;
+        justify-items: center;
+        gap: 15px;
+        font:
+          15px system-ui,
+          sans-serif;
+      }
+      #launch svg {
+        width: 125px;
+        color: #c0cbaa;
+      }
+      #launch b {
+        font:
+          650 34px/1 system-ui,
+          sans-serif;
+        letter-spacing: -1.8px;
+      }
+      #launch span {
+        color: #e1e8d4;
+      }
+      #launch button {
+        display: none;
+        border: 1px solid currentColor;
+        background: transparent;
+        color: inherit;
+        padding: 10px 20px;
+        border-radius: 28px;
+        cursor: pointer;
+      }
+      #launch.failed button {
+        display: block;
+      }
+      #launch.ready {
+        pointer-events: none;
+        visibility: hidden;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        #launch.ready {
+          visibility: visible;
+          animation: arrive 0.28s ease-out forwards;
+        }
+        #launch g {
+          transform-origin: 60px 60px;
+          animation: orbit 5s linear infinite;
+        }
+        @keyframes orbit {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        @keyframes arrive {
+          to {
+            opacity: 0;
+            visibility: hidden;
+          }
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="launch">
+      <svg
+        viewBox="0 0 120 120"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle
+          cx="60"
+          cy="60"
+          r="53"
+          stroke-dasharray="1 4.55"
+          stroke-width="7"
+        />
+        <circle cx="60" cy="60" r="45" />
+        <circle cx="60" cy="60" r="34" />
+        <path d="M15 60h90M60 15v90M28 28l64 64M28 92l64-64" opacity=".55" />
+        <g>
+          <circle cx="84" cy="36" r="8" stroke="none" fill="#f3ce83" />
+          <circle cx="36" cy="84" r="4" fill="white" />
+        </g>
+      </svg>
+      <b>HOURS</b>
+      <span role="status">Opening your day…</span>
+      <button type="button" onclick="location.reload()">Try again</button>
+      <noscript>Enable JavaScript to open HOURS.</noscript>
+    </div>
+    <script>
+      const screenCover = document.getElementById("launch");
+      function loadError() {
+        if (screenCover.classList.contains("ready")) return;
+        screenCover.classList.add("failed");
+        screenCover.querySelector("span").textContent =
+          "Couldn’t open HOURS. Check your connection.";
+      }
+      window.addEventListener(
+        "error",
+        (event) => {
+          if (event.target?.tagName === "SCRIPT" || event.error) loadError();
+        },
+        true,
+      );
+      setTimeout(() => {
+        if (!screenCover.className) {
+          screenCover.classList.add("failed");
+          screenCover.querySelector("span").textContent =
+            "Still loading. You can retry if needed.";
+        }
+      }, 12000);
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -3,6 +3,13 @@ name: HOURS
 description: An illustrated daily almanac for attention and saved ideas.
 colors:
   olive: "#505e39"
+  forest: "#303e30"
+  sunlight: "#f3ce83"
+  orbit: "#c0cbaa"
+  track: "#d5dcc7"
+  moss: "#87956b"
+  ochre: "#c09455"
+  clay: "#8b695d"
   chart-actual: "#717f54"
   chart-intended: "#deceb9"
   chart-outline: "#928068"
@@ -36,6 +43,11 @@ typography:
     fontWeight: 445
     lineHeight: 1.15
     letterSpacing: "-0.04em"
+  section:
+    fontFamily: "News, Georgia, serif"
+    fontSize: "2rem"
+    fontWeight: 450
+    lineHeight: 1.15
   compact-amount:
     fontFamily: "News, Georgia, serif"
     fontSize: "2.5rem"
@@ -215,6 +227,8 @@ Round the corners of panels, images and fields in decreasing sizes. Use pill sha
 - **Inputs** keep their label above the field. Filters fill with olive when selected. Satisfaction uses five equal buttons with the same selected treatment.
 - **Navigation** pairs line icons with text. The active desktop link has an olive underline. On phones, all five destinations sit at the bottom and the active icon gains weight.
 - **Charts** reveal exact times on hover, focus or tap. Arrow keys move between bars. Missing reports have an explicit label. An empty day offers an action to add a report.
+- **Time Studio** uses a forest green invitation, a clock face and an orbiting gold marker. Segments are proportional to minutes. Text, arithmetic and a selected row accompany the colour. Playback is voluntary, pausable and keyboard accessible.
+- **Progress** uses text for each real reading stage. Only measured operations show percentages. The loading screen yields to the first render. Reduced motion keeps all values and controls in place.
 - **Weekly Mirror** pairs olive bars for actual time with sand for intended time. Actual always comes first. A chosen day has a tinted background and a text summary. Narrow screens use hours and minutes in h:mm form. All seven days have keyboard-accessible labels and descriptions.
 - **Reflection controls** use five uncoloured ratings with a dark selected state. Selecting a rating again clears it. The phone receipt keeps Save in reach and switches its shortcut from Reflect to Receipt as the reader scrolls.
 - **Attention receipt** aligns durations along the right edge between dashed rules. The dialog opens with a brief paper reveal (280ms). At 530px and below, dialogs sit against the bottom edge. Reduced motion removes animation and transitions.

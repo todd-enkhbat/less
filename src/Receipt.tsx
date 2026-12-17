@@ -1,3 +1,4 @@
+import { Progress } from "./Progress";
 import { useState, useEffect } from "react";
 import { createPortal, flushSync } from "react-dom";
 import {
@@ -278,7 +279,7 @@ export function Receipt({
                 </button>
               </details>
             )}
-            {job.pending && <p role="status">{job.pending}</p>}
+            <Progress pending={job.pending} />
             {job.error && (
               <p className="error" role="alert">
                 {job.error}

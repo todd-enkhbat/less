@@ -127,7 +127,9 @@ export async function ask<T extends Task>(
     );
   return checked.data as import("zod").infer<(typeof schema)[T]>;
 }
+export type ReadProgress = { stage: string; percent?: number };
 export function useJob() {
+  const [progress, setProgress] = useState<ReadProgress>();
   const [pending, setPending] = useState("");
   const [error, setError] = useState("");
   const active = useRef(true);
@@ -143,6 +145,7 @@ export function useJob() {
     done: (result: T) => void,
   ) {
     setError("");
+    setProgress(undefined);
     setPending(message);
     try {
       const value = await work();
@@ -158,7 +161,7 @@ export function useJob() {
       if (active.current) setPending("");
     }
   }
-  return { run, pending, error, setError };
+  return { run, pending, error, setError, progress, setProgress };
 }
 export async function compress(file: File, size = 1650) {
   if (
@@ -183,7 +186,11 @@ export async function compress(file: File, size = 1650) {
   image.close();
   return canvas.toDataURL("image/jpeg", size > 800 ? 0.9 : 0.76);
 }
-export async function readText(image: string) {
+export async function readText(
+  image: string,
+  report?: (update: ReadProgress) => void,
+) {
+  report?.({ stage: "Preparing text recognition…" });
   const { createWorker, OEM } = await import("tesseract.js");
   const base = new URL(import.meta.env.BASE_URL + "ocr/", location.href).href;
   const worker = await createWorker("eng", OEM.LSTM_ONLY, {
@@ -191,6 +198,23 @@ export async function readText(image: string) {
     corePath: base + "core.js",
     langPath: base,
     workerBlobURL: false,
+    logger: ({ status, progress }) => {
+      const names: Record<string, string> = {
+        "loading tesseract core": "Loading reader…",
+        "initializing tesseract": "Starting reader…",
+        "loading language traineddata": "Loading English text model…",
+        "initializing api": "Preparing image…",
+        "recognizing text": "Reading text on device…",
+      };
+      if (names[status])
+        report?.({
+          stage: names[status],
+          percent:
+            status === "recognizing text" && Number.isFinite(progress)
+              ? Math.round(progress * 100)
+              : undefined,
+        });
+    },
   });
   try {
     return (await worker.recognize(image)).data.text.trim();

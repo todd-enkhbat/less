@@ -1,3 +1,5 @@
+import { Review } from "./Review";
+import { Progress } from "./Progress";
 import { useState } from "react";
 import {
   ChevronLeft,
@@ -109,10 +111,16 @@ function WeekView({
             <ChevronRight size={18} />
           </button>
         </div>
-        <small>
-          {demoMode ? "Sample data · " : ""}
-          {w.count} of 7 days recorded
-        </small>
+        <div className="weekActions">
+          <small>
+            {demoMode ? "Sample data · " : ""}
+            {w.count} of 7 days recorded
+          </small>
+          {(w.count > 0 ||
+            data.log.some((entry) => w.days.includes(entry.date))) && (
+            <Review data={data} date={date} demoMode={demoMode} />
+          )}
+        </div>
       </div>
       <div className="dashboard weekLayout">
         <section className="card stack weekCard">
@@ -262,6 +270,13 @@ function WeekView({
             <summary>
               How HOURS reads your week <ChevronDown size={17} />
             </summary>
+            {view.count > 0 && (
+              <div className="formula">
+                {view.sum} {isRating(metric) ? "points" : "min"} ÷ {view.count}{" "}
+                {view.count === 1 ? "entry" : "entries"} ≈{" "}
+                {formatMetric(view.average, metric)}
+              </div>
+            )}
             <small>
               Each period ends on the date shown. Changes compare daily averages
               with the previous seven days. A zero counts. A blank stays
@@ -358,7 +373,7 @@ function WeekView({
                     "priorities, typical use and this week’s times and ratings, excluding notes and images",
                   )}
                 </small>
-                {job.pending && <p role="status">{job.pending}</p>}
+                <Progress pending={job.pending} />
                 {job.error && (
                   <p className="error" role="alert">
                     {job.error}

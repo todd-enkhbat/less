@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Studio } from "./Studio";
 import { Profile } from "./Settings";
 import { Receipt } from "./Receipt";
 import { blank, demo, dayKey, type Data } from "./model";
@@ -60,6 +61,15 @@ export default function App() {
   const timer = useRef(0);
   const main = useRef<HTMLElement>(null);
   useEffect(() => {
+    const launch = document.getElementById("launch");
+    if (launch) {
+      launch.setAttribute("aria-hidden", "true");
+      launch.className = "ready";
+      launch.addEventListener("animationend", (event) => {
+        if (event.target === launch) launch.remove();
+      });
+      if (!launch.getAnimations().length) launch.remove();
+    }
     engine().then(setAI);
     const change = () => {
       setReceipt(undefined);
@@ -70,11 +80,16 @@ export default function App() {
   }, []);
   useEffect(() => {
     document.title =
-      (nav.find(([key]) => key === route)?.[1] || "Home") + " · HOURS";
+      (route === "mirror" && sub === "studio"
+        ? "Time Studio"
+        : nav.find(([key]) => key === route)?.[1] || "Home") + " · HOURS";
     window.scrollTo(0, 0);
-    if (location.hash && (!sub || sub === "week" || sub === "setup"))
+    if (
+      location.hash &&
+      (!sub || sub === "week" || sub === "setup" || sub === "studio")
+    )
       main.current?.focus({ preventScroll: true });
-  }, [route, sub === "setup", sub === "week"]);
+  }, [route, sub === "setup", sub === "week", sub === "studio"]);
   function notify(message: string) {
     clearTimeout(timer.current);
     setNotice(message);
@@ -126,6 +141,8 @@ export default function App() {
       <main className="shell" id="main" ref={main} tabIndex={-1}>
         {route === "home" ? (
           <Home {...shared} receipt={open} />
+        ) : route === "mirror" && sub === "studio" ? (
+          <Studio {...shared} />
         ) : route === "mirror" ? (
           <Mirror
             showReceipt={setReceipt}

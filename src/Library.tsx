@@ -83,7 +83,7 @@ function Add({
     const thumbnail = await compress(file, 760);
     let text = "";
     try {
-      text = await readText(large);
+      text = await readText(large, job.setProgress);
     } catch {
       /* image can be saved without transcription */
     }
@@ -153,6 +153,7 @@ function Add({
             }
             clear={() => setImage("")}
           />
+          <Status {...job} />
           {uploaded && (
             <div className="consent">
               <label>
@@ -255,7 +256,7 @@ function Add({
               Similar to “{match}” in your library. You can keep both.
             </p>
           )}
-          <Status {...job} />
+
           <button className="btn wide">
             <Check size={17} />
             {existing ? "Save changes" : "Save to library"}

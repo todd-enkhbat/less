@@ -1,3 +1,4 @@
+import { ActivityTimer } from "./Studio";
 import { useState } from "react";
 import { ArrowRight, Check, Clock3, RefreshCw, Sparkles } from "lucide-react";
 import {
@@ -71,7 +72,11 @@ export function Offline({
   ai,
 }: Shared & { sub: string }) {
   const item = data.items.find((i) => i.id === sub);
-  const [time, setTime] = useState(item?.minutes ?? 30);
+  const requested = /^time\/(\d+)$/.exec(sub);
+  const minutes = requested
+    ? Math.min(1440, Math.max(1, Number(requested[1])))
+    : undefined;
+  const [time, setTime] = useState(item?.minutes ?? minutes ?? 30);
   const [mood, setMood] = useState(
     item
       ? Object.keys(moods).find((k) => moods[k].category === item.category) ||
@@ -124,6 +129,7 @@ export function Offline({
                     60,
                     120,
                     ...(item ? [item.minutes] : []),
+                    ...(minutes ? [minutes] : []),
                   ]),
                 ].map((n) => (
                   <button
@@ -209,6 +215,7 @@ export function Offline({
             </fieldset>
           ) : (
             <>
+              <ActivityTimer data={data} save={save} />
               <h2>How did it go?</h2>
               <p>
                 Put the screen away. When you’re back, leave yourself a note
@@ -227,11 +234,12 @@ export function Offline({
               <button
                 className="btn"
                 onClick={() => {
+                  const { clock, ...logged } = plan;
                   save({
                     plan: undefined,
                     log: [
                       {
-                        ...plan,
+                        ...logged,
                         id: crypto.randomUUID(),
                         date: dayKey(),
                         reflection: note,

@@ -457,3 +457,137 @@ test("HOURS updates the default demo name and preserves personal names", async (
   await personal(page);
   await expect(page.locator("h1")).toContainText("Maya");
 });
+
+test("Time Studio shows each calculation, previews a plan and preserves past data", async ({
+  page,
+}) => {
+  await page.locator(".invitation").click();
+  await expect(
+    page.getByRole("heading", { name: "Time Studio" }),
+  ).toBeVisible();
+  await expect(page.locator(".formula")).toHaveText(
+    "76 + 51 + 39 + 30 = 196 min",
+  );
+  await btn(page, "Play calculation").focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator(".formula")).toHaveText("0 + 76 = 76 min");
+  await expect(page.locator(".formula")).toHaveText("76 + 51 = 127 min");
+  await btn(page, "Pause").click();
+  await btn(page, "Previous calculation step").click();
+  await expect(page.locator(".formula")).toHaveText("0 + 76 = 76 min");
+  await btn(page, "Next calculation step").click();
+  await expect(page.locator(".formula")).toHaveText("76 + 51 = 127 min");
+  await btn(page, "Resume").click();
+  await btn(page, "Show total").click();
+  await page.locator(".ledger button").first().click();
+  await expect(page.locator(".formula")).toContainText("38.8%");
+  await btn(page, "15 min").click();
+  await btn(page, "4 days").click();
+  await expect(page.locator(".forecast")).toContainText(
+    "15 min × 4 days = 60 min",
+  );
+  const slider = page.getByRole("slider");
+  await slider.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".forecast")).toContainText(
+    "16 min × 4 days = 64 min",
+  );
+  await btn(page, "Set daily intention").click();
+  await btn(page, "Confirm intention").click();
+  await expect(btn(page, "Current default")).toBeDisabled();
+  await link(page, "Open profile").click();
+  await expect(page.getByLabel("Hours", { exact: true })).toHaveValue("3");
+  await link(page, "Home").click();
+  await expect(page.locator(".target")).toContainText("2h 30m");
+});
+test("a time window becomes a pausable timer that survives reloads", async ({
+  page,
+}) => {
+  await page.goto("./#mirror/studio");
+  await btn(page, "5 min").click();
+  await link(page, "Explore 5m activities").click();
+  await expect(btn(page, "5 min")).toHaveAttribute("aria-pressed", "true");
+  await btn(page, "Start activity").click();
+  await expect(page.getByRole("timer")).toHaveText("05:00");
+  await btn(page, "Start timer").click();
+  await expect(page.getByRole("timer")).not.toHaveText("05:00");
+  await btn(page, "Pause timer").click();
+  const remaining = await page.getByRole("timer").innerText();
+  await page.reload();
+  await expect(page.getByRole("timer")).toHaveText(remaining);
+  await btn(page, "Resume timer").click();
+  await link(page, "Home").click();
+  await page.locator(".resumeActivity").click();
+  await btn(page, "Reset timer").click();
+  await expect(page.getByRole("timer")).toHaveText("05:00");
+  await page.getByLabel(/Activity note/).fill("Private journal note");
+  await btn(page, "Log activity").click();
+  await page.goto("./#mirror/week");
+  await btn(page, "Weekly review").click();
+  await expect(page.locator(".reviewPaper")).toContainText("1 activity logged");
+  await expect(page.locator(".reviewPaper")).not.toContainText(
+    "Private journal note",
+  );
+  await page.getByLabel("Include activity titles").check();
+  await expect(page.locator(".reviewPaper")).toContainText(
+    "Draw the view from here",
+  );
+  await expect(page.locator(".reviewPaper")).not.toContainText(
+    "Private journal note",
+  );
+});
+test("studio, review and running timer keyboard and accessibility checks", async ({
+  page,
+}) => {
+  for (const [route, selector] of [
+    ["mirror/studio", ".studio"],
+    ["mirror/week", ".reviewPaper"],
+    ["offline", ".activityClock"],
+  ]) {
+    await page.goto("./#" + route);
+    if (route === "mirror/week") await btn(page, "Weekly review").click();
+    if (route === "offline") await btn(page, "Start activity").click();
+    await expect(page.locator(selector)).toBeVisible();
+    const issues = (
+      await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze()
+    ).violations;
+    expect
+      .soft(
+        issues.map((v) => [v.id, v.nodes.map((n) => n.target)]),
+        route,
+      )
+      .toEqual([]);
+    expect
+      .soft(
+        await page.evaluate(() =>
+          [
+            document.documentElement,
+            ...document.querySelectorAll("dialog"),
+          ].every((el) => el.scrollWidth <= el.clientWidth + 1),
+        ),
+        route,
+      )
+      .toBeTruthy();
+    if (route === "mirror/week") await page.keyboard.press("Escape");
+  }
+});
+test("a failed first load offers a working retry with motion enabled", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  const entry = await page
+    .locator("script[type=module][src]")
+    .last()
+    .getAttribute("src");
+  expect(entry).toBeTruthy();
+  await page.route(new URL(entry!, page.url()).href, (route) => route.abort(), {
+    times: 1,
+  });
+  await page.reload();
+  await expect(page.locator("#launch")).toContainText("Couldn’t open HOURS");
+  await btn(page, "Try again").click();
+  await expect(page.locator("#launch")).toBeHidden();
+  await expect(page.locator(".invitation")).toBeVisible();
+});

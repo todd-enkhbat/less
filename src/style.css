@@ -1313,18 +1313,13 @@ dialog::backdrop {
   dialog.receipt[open] {
     animation: print 0.28s var(--ease);
   }
-  dialog:has(:focus-visible) {
-    animation: none;
-  }
   @keyframes enter {
     from {
-      opacity: 0.5;
-      transform: translateY(10px) scale(0.985);
+      transform: translateY(8px) scale(0.99);
     }
   }
   @keyframes print {
     from {
-      opacity: 0.55;
       clip-path: inset(0 0 36%);
       transform: translateY(-15px);
     }

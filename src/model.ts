@@ -46,7 +46,7 @@ export type Data = {
   reports: Record<string, Report>;
   items: Item[];
   log: Entry[];
-  plan?: Activity;
+  plan?: Activity & { clock?: import("./timeMath.ts").ClockState };
   priorities?: string[];
   reasons?: string[];
   usualControl?: number;
